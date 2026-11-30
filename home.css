@@ -194,6 +194,12 @@ body{background:radial-gradient(ellipse at 12% 4%,#f4ffff 0 10%,transparent 34%)
 .load-more-games{display:block;margin:18px auto 24px;padding:12px 20px;border:1px solid #9ac9a8;border-radius:999px;background:#fff;color:#315d49;font:inherit;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 3px 0 #88b89a30}
 .load-more-games:hover{background:#f2fff4;transform:translateY(-1px)}
 .load-more-games[hidden]{display:none}
+.art-glyph{overflow:hidden;background:radial-gradient(circle at 72% 46%,#d4f5c92c 0 8%,transparent 28%),linear-gradient(145deg,#153e37,#397957 56%,#d0a64e)!important}
+.art-glyph:before{content:"";position:absolute;inset:19% 19% 8% auto;width:48%;aspect-ratio:1;border:3px solid #f1d78a;border-radius:28% 50% 28% 50%;transform:rotate(45deg);box-shadow:0 0 28px #d7bd6966,inset 0 0 24px #d7bd6940}
+.art-glyph .game-logo{z-index:2;color:#fff7da;text-shadow:0 3px 0 #254334,0 0 18px #c6a74a88}
+.glyph-sigil{position:absolute;z-index:1;right:18%;top:24%;color:#fff3bb;font-size:clamp(35px,5vw,64px);text-shadow:0 0 18px #fff1a0;animation:glyphGlow 2.4s ease-in-out infinite}
+@keyframes glyphGlow{50%{transform:scale(1.12);filter:brightness(1.25)}}
+@media(prefers-reduced-motion:reduce){.glyph-sigil{animation:none}}
 body::before{animation:none}
 #gameGrid .game-tile,#gameGrid .game-card,#gameGrid .game-art *,#gameGrid .game-art::before,#gameGrid .game-art::after{animation:none}
 

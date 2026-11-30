@@ -1,6 +1,6 @@
-const CACHE_NAME = 'gamebox-shell-v4';
+const CACHE_NAME = 'gamebox-shell-v5';
 const CORE_FILES = [
-  './', './index.html', './home.css?v=20261201b', './home.js?v=20261201b',
+  './', './index.html', './home.css?v=20261201c', './home.js?v=20261201c',
   './playgama.js', './mini-games.js?v=20261201a', './install-app.js',
   './site.webmanifest', './assets/gamebox-icon.svg', './assets/gamebox-icon-192.png', './assets/gamebox-icon-512.png'
 ];

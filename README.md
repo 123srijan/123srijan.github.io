@@ -19,6 +19,7 @@ An original browser arcade hosted on GitHub Pages. Every game card opens a game 
 - tic-tac-toe/: player versus a blocking/winning bot
 - territory-trail/: original trail and territory game
 - firefly-frenzy/: original 30-second night-garden catching game with animated fireflies and synthesized sound effects
+- glyph-siege/: original tower-defense campaign with three tower roles, ten waves, boss rounds, pausing, selling, and restart
 - turbo-drift/: original multi-track racing game with selectable cars, quick races, time trials, and a championship
 - ludo-league/: original dice-and-token board game
 - happy-glass/: original draw-to-guide-water puzzle
@@ -57,6 +58,6 @@ See [GAMEPLAY-GUIDE.md](GAMEPLAY-GUIDE.md) for the mini-game rules and controls,
 
 ## Original mini-game collection
 
-The arcade now includes more than 50 original browser games. Forty-two lightweight mini-games use a set of reusable mechanics (tap, catch, dodge, memory, pairs, timing, reaction, and arrow routing) with distinct names, themes, colors, and local best scores. Each mini-game has its own playable link from the home page.
+Forty-two lightweight mini-game entries reuse nine basic mechanics (tap, pop, catch, dodge, memory, match, timing, reaction, and arrow routing) with different names, themes, and colors. They are variations, not 42 distinct game designs. The distinct original game concepts and a staged plan for the next eleven are tracked in [GAME-ROADMAP.md](GAME-ROADMAP.md). Glyph Siege is the next standalone game and is linked from the homepage and player recommendations.
 
 Star Catcher, Bubble Pop Party, Fruit Flick, Cookie Catch, Meteor Dodge, Garden Dash, Penguin Paddle, Rocket Raccoon Run, Rainbow Runner, Coral Reef Dash, Pixel Memory, Starry Sequence, Color Comet, Music Memo, Gem Garden, Pocket Pairs, Ocean Pairs, Snack Match, Dino Match, Space Pairs, Perfect Pounce, Drum Beat Dash, Ice Cream Scoop, Goal Line Glory, Neon Stoplight, Quick Click Critter, Lightning Tap, Robot Reflex, Panda Pop, Cherry Chase, Sky Bubble Basket, Turtle Treasure, Cloud Catcher, Candy Catcher, Firework Frenzy, Little Lanterns, Jelly Jump, Pumpkin Popper, Snowflake Spark, Magic Mushroom Mix, Tiny Treasure Tap.
