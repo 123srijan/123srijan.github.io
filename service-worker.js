@@ -1,7 +1,7 @@
-const CACHE_NAME = 'gamebox-shell-v2';
+const CACHE_NAME = 'gamebox-shell-v3';
 const CORE_FILES = [
-  './', './index.html', './home.css?v=20261115f', './home.js?v=20261115f',
-  './playgama.js', './mini-games.js?v=20261115f', './install-app.js',
+  './', './index.html', './home.css?v=20261201a', './home.js?v=20261201a',
+  './playgama.js', './mini-games.js?v=20261201a', './install-app.js',
   './site.webmanifest', './assets/gamebox-icon.svg', './assets/gamebox-icon-192.png', './assets/gamebox-icon-512.png'
 ];
 self.addEventListener('install', event => {

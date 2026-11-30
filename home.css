@@ -91,6 +91,10 @@ body{background:radial-gradient(ellipse at 12% 4%,#fff4c9 0 10%,transparent 34%)
 
 /* New original brain and comedy games plus the device install action. */
 .art-dialogue{background:radial-gradient(circle at 80% 25%,#ffd171,#f48fc2 42%,#754cbb)}
+.art-streetlight{color:#fff8df;background:radial-gradient(circle at 74% 35%,#ffd46e 0 7%,#ffd46e38 8% 19%,transparent 20%),linear-gradient(145deg,#14223c,#214b68 56%,#251d47)}
+.art-streetlight .game-logo{align-self:flex-start;text-align:left;margin-left:12px;font-size:clamp(15px,1.7vw,24px)}
+.art-streetlight .emoji-mascot{right:18px;top:30px;bottom:auto}
+.street-grid{position:absolute;right:16px;bottom:12px;color:#ffdf84;font-size:15px;line-height:1.25;letter-spacing:.38em;text-shadow:0 0 13px #ffd76f}
 .art-dialogue .dialogue-mark{position:absolute;right:12px;bottom:18px;padding:8px 10px;transform:rotate(5deg);border:2px solid #fff;border-radius:12px;background:#fffdf0;color:#573c6e;font-size:10px;font-weight:900;line-height:1.35;box-shadow:0 4px 0 #473064}
 .art-dialogue .emoji-mascot{right:16px;top:50px}
 .install-app{align-self:center;padding:8px 12px;border:0;border-radius:99px;background:#6554c0;color:#fff;font:inherit;font-size:11px;font-weight:850;cursor:pointer;box-shadow:0 3px 0 #423680}

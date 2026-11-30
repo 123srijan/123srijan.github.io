@@ -11,7 +11,8 @@
     { id:'territory-trail', title:'Territory Trail', emoji:'🗺️', a:'#258b86', b:'#59bd74', categories:['action','puzzle'] },
     { id:'firefly-frenzy', title:'Firefly Frenzy', emoji:'✨', a:'#203d68', b:'#53a890', categories:['action','arcade'] },
     { id:'turbo-drift', title:'Turbo Drift', emoji:'🏎️', a:'#173b55', b:'#ff765d', categories:['sports','arcade'] },
-    { id:'desi-dialogue-duel', title:'Desi Dialogue Duel', emoji:'🎭', a:'#421c58', b:'#e6528c', categories:['arcade','puzzle','brain'] }
+    { id:'desi-dialogue-duel', title:'Desi Dialogue Duel', emoji:'🎭', a:'#421c58', b:'#e6528c', categories:['arcade','puzzle','brain'] },
+    { id:'streetlight-switch', title:'Streetlight Switch', emoji:'💡', a:'#1c3760', b:'#f1b847', categories:['puzzle','brain'] }
   ];
   const routes = Object.fromEntries(owned.map(game => [game.id, `${game.id === 'tower-builder' ? 'stack-panic/' : game.id === 'fruit-swipe' || game.id === 'tic-tac-toe' || game.id === 'territory-trail' ? `play.html?game=${game.id}` : `${game.id}/`}`]));
   const params = new URLSearchParams(location.search);
