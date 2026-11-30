@@ -2,7 +2,7 @@
 
 ## Where the games run
 
-Original games open in the arcade player with the play area centered and no recommendation shelves around it. The game title and controls stay with each board; mini-game catalog content is hidden inside the embedded frame so it cannot squeeze or scroll the play area.
+Original games open in the familiar arcade player with recommendations on both sides and a larger shelf below. The active game stays centered; on narrow screens the shelves flow below it. The game title and controls stay with each board, and mini-game catalog content is hidden inside the embedded frame so it cannot squeeze or scroll the play area.
 
 ## Controls and goals
 

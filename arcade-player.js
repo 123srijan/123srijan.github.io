@@ -25,11 +25,65 @@
   const frame = document.querySelector('#gameFrame');
   const error = document.querySelector('#loadError');
   const fullscreen = document.querySelector('#fullscreenGame');
+  const actionTitle = document.querySelector('#actionGameTitle');
+  const gameBadge = document.querySelector('#gameBadge');
+  let partnerGames = [];
   let ownedGameLoadTimer;
 
   function safeInternal(path) {
     const url = new URL(path, location.href);
     return url.origin === location.origin ? url.href : null;
+  }
+  function makeRecommendation(game, kind = 'owned') {
+    const card = document.createElement('a');
+    card.className = 'recommendation-card';
+    card.setAttribute('aria-label', `Play ${game.title}`);
+    const destination = game.mini
+      ? `arcade-player.html?mini=${encodeURIComponent(game.id)}`
+      : kind === 'partner'
+      ? `arcade-player.html?partner=${encodeURIComponent(game.id)}`
+      : `arcade-player.html?game=${encodeURIComponent(game.id)}`;
+    card.href = safeInternal(destination) || 'index.html#games';
+    const art = document.createElement('span');
+    art.className = 'recommendation-art';
+    const name = document.createElement('span');
+    name.className = 'recommendation-title';
+    const play = document.createElement('span');
+    play.className = 'recommendation-play';
+    play.textContent = 'PLAY';
+    name.append(play);
+    if (kind === 'partner' && game.image) {
+      const image = document.createElement('img');
+      image.src = game.image;
+      image.alt = '';
+      image.loading = 'lazy';
+      image.referrerPolicy = 'no-referrer';
+      image.className = 'partner-thumb';
+      art.append(image);
+    } else {
+      art.textContent = game.emoji || '🎮';
+      art.style.setProperty('--art-a', game.a || '#4c57b9');
+      art.style.setProperty('--art-b', game.b || '#c45b9a');
+    }
+    card.append(art, name);
+    return card;
+  }
+  function renderRecommendations() {
+    const shelves = ['#leftRecommendations', '#rightRecommendations', '#bottomRecommendations'].map(selector => document.querySelector(selector));
+    shelves.forEach((shelf, index) => {
+      if (!shelf) return;
+      shelf.replaceChildren();
+      const originalGames = [...owned.filter(game => game.id !== gameId), ...miniGames.filter(game => game.id !== miniId)];
+      const partnerPicks = partnerGames.filter(game => String(game.id) !== String(partnerId));
+      const candidates = [];
+      for (let i = 0; i < Math.max(originalGames.length, partnerPicks.length); i++) {
+        if (originalGames[i]) candidates.push({ game: originalGames[i], kind: 'owned' });
+        if (partnerPicks[i]) candidates.push({ game: partnerPicks[i], kind: 'partner' });
+      }
+      const offset = [0, 5, 10][index];
+      const amount = [5, 5, 18][index];
+      candidates.slice(offset, offset + amount).forEach(item => shelf.append(makeRecommendation(item.game, item.kind)));
+    });
   }
   function simplifyOwnedGame() {
     try {
@@ -45,6 +99,8 @@
   function chooseGame() {
     if (current) {
       title.textContent = current.title;
+      actionTitle.textContent = current.title;
+      gameBadge.textContent = current.emoji;
       const path = safeInternal(current.mini ? `mini-game.html?game=${encodeURIComponent(current.id)}` : routes[current.id]);
       if (path) {
         error.hidden = true;
@@ -72,6 +128,8 @@
         const selected = games.find(item => String(item.id) === partnerId);
         if (!selected) throw new Error('Game not found');
         title.textContent = selected.title;
+        actionTitle.textContent = selected.title;
+        gameBadge.textContent = '🎮';
         const path = safeInternal(`playgama-play.html?id=${encodeURIComponent(selected.id)}`);
         if (!path) throw new Error('Invalid game path');
         error.hidden = true;
@@ -87,6 +145,7 @@
   const feedbackStorageKey = 'gamebox-feedback-v1';
   const likeButton = document.querySelector('#likeGame');
   const dislikeButton = document.querySelector('#dislikeGame');
+  const favoriteButton = document.querySelector('#favoriteGame');
   const commentButton = document.querySelector('#openComments');
   const commentsDialog = document.querySelector('#commentsDialog');
   const commentsTitle = document.querySelector('#commentsTitle');
@@ -95,8 +154,27 @@
   const commentForm = document.querySelector('#commentForm');
   const commentInput = document.querySelector('#commentInput');
   const rating = document.querySelector('#gameRating');
+  let migratedPreferences = false;
   const readFeedback = () => {
-    try { return JSON.parse(localStorage.getItem(feedbackStorageKey) || '{}') || {}; } catch { return {}; }
+    let all = {};
+    try { all = JSON.parse(localStorage.getItem(feedbackStorageKey) || '{}') || {}; } catch {}
+    if (!migratedPreferences) {
+      migratedPreferences = true;
+      try {
+        const previous = JSON.parse(localStorage.getItem('gamebox-library-v1') || '{}') || {};
+        for (const [route, saved] of Object.entries(previous)) {
+          const oldParams = new URL(route, location.href).searchParams;
+          const key = oldParams.has('partner') ? `partner:${oldParams.get('partner')}` : oldParams.has('mini') ? `mini:${oldParams.get('mini')}` : `game:${oldParams.get('game')}`;
+          if (!oldParams.has('game') && !oldParams.has('mini') && !oldParams.has('partner')) continue;
+          const current = all[key] || {};
+          if (!current.vote && saved.reaction) current.vote = saved.reaction;
+          if (current.favorite === undefined && saved.favorite) current.favorite = true;
+          all[key] = current;
+        }
+        localStorage.setItem(feedbackStorageKey, JSON.stringify(all));
+      } catch {}
+    }
+    return all;
   };
   const feedback = () => readFeedback()[feedbackKey] || { vote: '', rating: 0, comments: [] };
   const saveFeedback = value => {
@@ -112,6 +190,9 @@
       const label = button?.querySelector('span');
       if (label) label.textContent = active ? activeText : inactiveText;
     }
+    favoriteButton?.setAttribute('aria-pressed', String(Boolean(saved.favorite)));
+    const favoriteLabel = favoriteButton?.querySelector('span');
+    if (favoriteLabel) favoriteLabel.textContent = saved.favorite ? 'Saved' : 'Favorite';
     rating.replaceChildren();
     for (let value = 1; value <= 5; value++) {
       const star = document.createElement('button');
@@ -163,6 +244,12 @@
     saveFeedback(saved);
     renderFeedback();
   });
+  favoriteButton?.addEventListener('click', () => {
+    const saved = feedback();
+    saved.favorite = !saved.favorite;
+    saveFeedback(saved);
+    renderFeedback();
+  });
   commentButton?.addEventListener('click', () => {
     commentsTitle.textContent = `${title.textContent} comments`;
     renderFeedback();
@@ -196,6 +283,17 @@
       }
     }
   });
+  fetch('playgama-games.json').then(response => response.ok ? response.json() : []).then(games => {
+    const allowedHosts = new Set(['playgama.com', 'deadlydescent.net', 'mrracer.online', 'blockblastmaster.io', 'snake-2048.com', 'stickmankombat.io']);
+    partnerGames = games.filter(game => {
+      try { const url = new URL(game.gameURL); return url.protocol === 'https:' && allowedHosts.has(url.hostname) && game.title; } catch { return false; }
+    }).sort((a, b) => {
+      const featured = gameTitle => /arrow|bus parking|park tycoon|perfect makeover|pick me up|war survival z|tele.?explorer/i.test(gameTitle) ? 1 : 0;
+      return featured(b.title) - featured(a.title);
+    }).slice(0, 60);
+    renderRecommendations();
+  }).catch(() => {});
+  renderRecommendations();
   chooseGame();
   fullscreen?.addEventListener('click', () => {
     if (frame.requestFullscreen) frame.requestFullscreen();
