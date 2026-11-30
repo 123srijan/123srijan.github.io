@@ -89,6 +89,16 @@ body{background:radial-gradient(ellipse at 12% 4%,#fff4c9 0 10%,transparent 34%)
 @media(max-width:390px){.game-art{height:132px}.game-logo{font-size:23px}.game-card-copy{min-height:49px;padding-inline:8px;padding-bottom:9px}}
 @media(prefers-reduced-motion:reduce){.brand-symbol,.game-logo,.game-card,.game-card:hover .play-link{animation:none;transition:none}}
 
+/* New original brain and comedy games plus the device install action. */
+.art-dialogue{background:radial-gradient(circle at 80% 25%,#ffd171,#f48fc2 42%,#754cbb)}
+.art-dialogue .dialogue-mark{position:absolute;right:12px;bottom:18px;padding:8px 10px;transform:rotate(5deg);border:2px solid #fff;border-radius:12px;background:#fffdf0;color:#573c6e;font-size:10px;font-weight:900;line-height:1.35;box-shadow:0 4px 0 #473064}
+.art-dialogue .emoji-mascot{right:16px;top:50px}
+.install-app{align-self:center;padding:8px 12px;border:0;border-radius:99px;background:#6554c0;color:#fff;font:inherit;font-size:11px;font-weight:850;cursor:pointer;box-shadow:0 3px 0 #423680}
+.install-app:hover{background:#5142a7}.install-app:disabled{opacity:.72;cursor:default}
+.install-status{max-width:650px;margin:14px auto;padding:12px 16px;border:1px solid #e2c878;border-radius:12px;background:#fff9df;color:#51456c;text-align:center;font-size:12px;font-weight:700}
+@media(max-width:700px){.site-nav{grid-template-columns:repeat(5,minmax(0,1fr))}.install-app{max-width:100%;padding:7px 6px;font-size:10px}.site-nav a small{font-size:7px}}
+@media(max-width:390px){.site-nav{gap:2px}.install-app{font-size:9px}.art-dialogue .dialogue-mark{right:8px;bottom:12px;font-size:9px}}
+
 /* A visual-first arcade shelf with personal game filters. */
 :root{--ink:#183b50;--muted:#55727d;--mint:#b8f4e8;--mint-deep:#55d4c2;--paper:#f5fffc;--line:#d6f1e9;--shadow:0 12px 26px #174d4724}
 body{background:radial-gradient(ellipse at 12% 4%,#f4ffff 0 10%,transparent 34%),linear-gradient(180deg,#87ebdd 0,#b7f2e9 480px,#f5fffc 1060px)}
@@ -182,3 +192,8 @@ body{background:radial-gradient(ellipse at 12% 4%,#f4ffff 0 10%,transparent 34%)
 .load-more-games[hidden]{display:none}
 body::before{animation:none}
 #gameGrid .game-tile,#gameGrid .game-card,#gameGrid .game-art *,#gameGrid .game-art::before,#gameGrid .game-art::after{animation:none}
+
+@media(min-width:761px){.site-header{height:224px}.site-nav .install-app{grid-column:1/-1;width:100%;min-height:30px;padding:5px 3px;font-size:9px}}
+@media(max-width:760px){.site-header{height:auto;min-height:76px;flex-wrap:wrap;justify-content:center;padding:8px 14px 10px;gap:7px}.site-header .brand{width:100%;justify-content:center}.site-nav{width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:0}.site-nav a{min-height:34px;display:grid;align-content:center;justify-items:center;gap:0;font-size:15px}.site-nav a small{font-size:7px}.install-app{width:100%;min-height:34px;padding:5px 3px;font-size:9px}}
+@media(max-width:390px){.site-nav{gap:2px}.site-nav a{font-size:14px}.site-nav a small{font-size:6px}.install-app{font-size:8px}}
+.install-status{position:fixed;z-index:60;right:16px;bottom:16px;width:min(360px,calc(100% - 32px));margin:0;border:1px solid #e2c878;border-radius:14px;background:#fff9df;box-shadow:0 12px 32px #37255b30}

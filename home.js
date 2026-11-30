@@ -109,7 +109,7 @@
     const visible = entries.filter(matches);
     const shown = visible.slice(0, visibleLimit);
     grid.replaceChildren();
-    const adPositions = new Set([36, 136]);
+    const adPositions = new Set([36, 84, 136]);
     shown.forEach((entry, index) => {
       syncTile(entry);
       grid.append(entry.tile);

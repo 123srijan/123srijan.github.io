@@ -12,6 +12,7 @@ An original browser arcade hosted on GitHub Pages. Every game card opens a game 
 - block-workshop/: 60 progressively harder shape-placement levels plus endless play
 - tower-builder/: precision tower-building arcade game
 - mini-games.js: 42 short original arcade and puzzle games, including Arrow Escape Puzzle, with mode-specific goals and controls
+- desi-dialogue-duel/: original timed comedy quiz with fictional characters, original one-liners, score streaks, and no film or celebrity assets
 - chicken-crossing/: original lane-dodging road hopper
 - skyline-runner/: original three-lane endless runner
 - fruit-swipe/: original fruit slicing arcade game
@@ -36,8 +37,11 @@ An original browser arcade hosted on GitHub Pages. Every game card opens a game 
 - **Partner catalog:** Export the catalog from the approved partner account and update `playgama-games.json`. Keep the provider's title, ID, HTTPS game URL, image, description, and genre fields. New game hosts must be reviewed and added to the allowlists in `playgama.js`, `playgama-play.js`, and `arcade-player.js`. Confirm the provider's distribution and advertising terms before monetizing those game pages.
 - **Mini-game using an existing mechanic:** Add a definition to the `GAMES` list in `mini-games.js` with a unique ID, title, emoji, supported mode, category, and color. The homepage card and player link are generated from that list. The shared mode supplies controls and instructions.
 - **New original game:** Add the playable game files and instructions, add its homepage card and player route, update the player's `owned` list and route map in `arcade-player.js`, and add its public URL to `sitemap.xml`.
+- **Install on Android:** The homepage's Install app button offers browser installation as a progressive web app (PWA). This opens GameBox in an app-style window; it is not a downloadable APK. A signed Android APK requires a separate Android wrapper, signing key, and domain association setup.
 
 Game cards are now paged to reduce the amount of page layout and interaction setup at once. Run `node --check` on changed JavaScript and verify any new internal links before publishing.
+
+The new browser games are original GameBox creations. Desi Dialogue Duel uses fictional characters and newly written jokes; it does not include celebrity likenesses, movie dialogue, or copied game assets. The PWA keeps only a small local site shell for repeat visits and offline fallback; external partner games and ads are not cached.
 
 ## GDevelop open-source examples
 
@@ -45,7 +49,7 @@ Game cards are now paged to reduce the amount of page layout and interaction set
 
 ## Advertising
 
-The homepage has four reserved display-ad placements. The GDevelop examples directory and Privacy page each have one optional banner placement. Game pages have one more space below recommendations or below the mini-game board, well away from active play. All are inactive placeholders until real ad units are installed; they do not earn revenue yet. See [AD-NETWORK-SETUP.md](AD-NETWORK-SETUP.md) for the AdSense-first plan and [PARTNER-NETWORK-SETUP.md](PARTNER-NETWORK-SETUP.md) for partner catalog details.
+The homepage has five reserved display-ad placements. The GDevelop examples directory and Privacy page each have one optional banner placement. Game pages have one more space below recommendations or below the mini-game board, well away from active play. All are inactive placeholders until real ad units are installed; they do not earn revenue yet. See [AD-NETWORK-SETUP.md](AD-NETWORK-SETUP.md) for the AdSense-first plan and [PARTNER-NETWORK-SETUP.md](PARTNER-NETWORK-SETUP.md) for partner catalog details.
 
 See [GAMEPLAY-GUIDE.md](GAMEPLAY-GUIDE.md) for the mini-game rules and controls, plus the distinction between original games and licensed partner titles.
 

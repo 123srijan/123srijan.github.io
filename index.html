@@ -14,6 +14,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffcf70">
+<link rel="manifest" href="site.webmanifest">
+<link rel="icon" href="assets/gamebox-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/gamebox-icon-192.png">
   <meta name="description" content="Play free online browser games at GameBox Arcade. Explore colorful arcade, puzzle, action, and strategy games, all in one place.">
   <link rel="canonical" href="https://123srijan.github.io/">
   <meta property="og:title" content="GameBox Arcade — Free Online Browser Games">
@@ -27,11 +30,12 @@
   <script src="home.js?v=20261115f" defer></script>
   <script src="playgama.js" defer></script>
   <script src="mini-games.js?v=20261115f" defer></script>
+  <script src="install-app.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="GameBox Arcade home"><span class="brand-symbol" aria-hidden="true">✳</span><span>GAME<span class="brand-accent">BOX</span></span></a>
-    <nav class="site-nav" aria-label="Main navigation"><a href="#games" aria-label="All games"><span aria-hidden="true">▦</span><small>Games</small></a><a href="#gameSearch" aria-label="Search games"><span aria-hidden="true">⌕</span><small>Search</small></a><a href="gdevelop-examples.html" aria-label="Open-source GDevelop examples"><span aria-hidden="true">◇</span><small>Open-source</small></a><a href="privacy.html" aria-label="Privacy"><span aria-hidden="true">♡</span><small>Privacy</small></a></nav>
+  <nav class="site-nav" aria-label="Main navigation"><a href="#games" aria-label="All games"><span aria-hidden="true">▦</span><small>Games</small></a><a href="#gameSearch" aria-label="Search games"><span aria-hidden="true">⌕</span><small>Search</small></a><a href="gdevelop-examples.html" aria-label="Open-source GDevelop examples"><span aria-hidden="true">◇</span><small>Open-source</small></a><a href="privacy.html" aria-label="Privacy"><span aria-hidden="true">♡</span><small>Privacy</small></a><button id="installApp" class="install-app" type="button">Install app</button></nav>
   </header>
   <main>
     <section class="hero" aria-labelledby="hero-title">
@@ -46,11 +50,12 @@
         <button id="clearSearch" class="clear-search" type="button" aria-label="Clear search" hidden>×</button>
       </form>
       <div class="category-list" role="group" aria-label="Filter games by category">
-        <button class="category-chip active" type="button" data-filter="all" aria-pressed="true">All games <span>11</span></button>
+        <button class="category-chip active" type="button" data-filter="all" aria-pressed="true">All games <span>12</span></button>
         <button class="category-chip" type="button" data-filter="action" aria-pressed="false">Action</button>
         <button class="category-chip" type="button" data-filter="puzzle" aria-pressed="false">Puzzle</button>
         <button class="category-chip" type="button" data-filter="sports" aria-pressed="false">Sports</button>
         <button class="category-chip" type="button" data-filter="arcade" aria-pressed="false">Arcade</button>
+        <button class="category-chip" type="button" data-filter="brain" aria-pressed="false">Brain</button>
       </div>
       <div class="collection-filters" role="group" aria-label="Your game library">
         <button class="collection-chip active" type="button" data-collection="all" aria-pressed="true">All</button>
@@ -62,7 +67,7 @@
     </section>
 
     <section class="library" id="games" aria-labelledby="games-title">
-      <div class="library-heading"><div><p class="eyebrow small-eyebrow">PICK YOUR NEXT ADVENTURE</p><h2 id="games-title">All games</h2></div><span id="resultCount" class="result-count" aria-live="polite">11 original games</span></div>
+      <div class="library-heading"><div><p class="eyebrow small-eyebrow">PICK YOUR NEXT ADVENTURE</p><h2 id="games-title">All games</h2></div><span id="resultCount" class="result-count" aria-live="polite">12 original games</span></div>
       <div id="adsenseHomeTop" class="ad-slot adsense-slot" data-ad-placement="catalog-top" aria-label="Advertisement space"><span>ADVERTISEMENT</span></div>
       <div class="game-grid" id="gameGrid">
         <a class="game-card" href="arcade-player.html?game=star-patrol" data-name="Star Patrol Space War" data-categories="action arcade">
@@ -94,11 +99,16 @@
         <a class="game-card" href="arcade-player.html?game=territory-trail" data-name="Territory Trail Paper.io" data-categories="action puzzle"><div class="game-art art-territory"><span class="game-logo-label">CLAIM THE MAP</span><span class="game-logo">TERRITORY<br><b>TRAIL</b></span><span class="emoji-mascot">🗺️</span></div><div class="game-card-copy"><span class="game-category">ACTION · TACTICS</span><span class="game-card-title">Territory Trail</span><span class="game-card-meta">Trace a path, close your loop, and claim new ground.</span><span class="play-link">Claim territory <span>↗</span></span></div></a>
         <a class="game-card" href="arcade-player.html?game=firefly-frenzy" data-name="Firefly Frenzy Night Garden Catch" data-categories="arcade action"><div class="game-art art-firefly"><span class="game-logo-label">GAMEBOX ORIGINAL</span><span class="game-logo">FIREFLY<br><b>FRENZY</b></span><span class="emoji-mascot">✨</span><span class="fruit-spark">✦</span></div><div class="game-card-copy"><span class="game-category">ARCADE · REFLEX</span><span class="game-card-title">Firefly Frenzy</span><span class="game-card-meta">Catch glowing fireflies before the night ends.</span><span class="play-link">Catch fireflies <span>↗</span></span></div></a>
         <a class="game-card" href="arcade-player.html?game=turbo-drift" data-name="Turbo Drift Car Racing Speed Championship" data-categories="sports arcade"><div class="game-art art-turbo"><span class="game-logo-label">GAMEBOX ORIGINAL</span><span class="game-logo turbo-logo">TURBO<br><b>DRIFT</b></span><span class="turbo-car turbo-car-one" aria-hidden="true">🏎️</span><span class="turbo-car turbo-car-two" aria-hidden="true">🚙</span><span class="turbo-lane" aria-hidden="true"></span></div><div class="game-card-copy"><span class="game-category">RACING · ARCADE</span><span class="game-card-title">Turbo Drift</span><span class="game-card-meta">Race two tracks, tune your car, and chase the podium.</span><span class="play-link">Start racing <span>↗</span></span></div></a>
+        <a class="game-card" href="arcade-player.html?game=desi-dialogue-duel" data-name="Desi Dialogue Duel Comedy Meme Quiz" data-categories="arcade puzzle brain">
+          <div class="game-art art-dialogue"><span class="game-logo-label">ORIGINAL COMEDY QUIZ</span><span class="game-logo">DIALOGUE<br><b>DUEL!</b></span><span class="dialogue-mark" aria-hidden="true">“Chai first.<br>Plot twist later!”</span><span class="emoji-mascot">🎭</span></div>
+          <div class="game-card-copy"><span class="game-category">COMEDY · BRAIN</span><span class="game-card-title">Desi Dialogue Duel</span><span class="game-card-meta">Match fresh, fictional one-liners to their chaotic characters.</span><span class="play-link">Play the quiz <span aria-hidden="true">↗</span></span></div>
+        </a>
       </div>
       <button id="loadMoreGames" class="load-more-games" type="button" hidden>Load more games</button>
       <div id="adsenseHomeBottom" class="ad-slot adsense-slot home-network-ad" data-ad-placement="catalog-bottom" aria-label="Advertisement space"><span>ADVERTISEMENT</span></div>
       <p id="emptyState" class="empty-state" hidden>No games match that search. Try another title or category.</p>
       <p class="partner-status" id="partnerStatus" role="status" hidden></p>
+      <p class="install-status" id="installStatus" role="status" aria-live="polite" hidden></p>
     </section>
 
   </main>

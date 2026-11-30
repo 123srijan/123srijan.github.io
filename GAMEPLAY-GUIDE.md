@@ -21,6 +21,10 @@ All 42 mini-games show their own objective and controls above the board. They us
 
 Best scores are stored in the player's browser on that device. They are not shared between players or devices.
 
+## New original games
+
+- **Desi Dialogue Duel:** Play ten timed rounds of an original comedy quiz. Choose which fictional GameBox character would say each newly written one-liner before the 12-second clock runs out. Faster correct answers and streaks increase the score. The characters and dialogue are original and do not use celebrity likenesses or film quotes.
+
 ## Partner titles
 
 Arrow Exit Puzzle and Arrows: Escape - Tap Puzzle already appear in the selected Playgama catalog when that catalog loads. They are partner games, not GameBox originals. Other named games need to be present in the partner's authorized export or separately licensed before they can be listed; this site does not scrape or copy their game files.
