@@ -89,7 +89,12 @@
   function simplifyOwnedGame() {
     try {
       const doc = frame.contentDocument;
-      if (!doc || doc.getElementById('gamebox-compact-embed')) return;
+      if (!doc) return;
+      if (gameId === 'glyph-siege') {
+        doc.body.classList.add('gamebox-embed');
+        if (!doc.getElementById('overlay')?.hidden) doc.getElementById('overlayAction')?.click();
+      }
+      if (doc.getElementById('gamebox-compact-embed')) return;
       const style = doc.createElement('style');
       style.id = 'gamebox-compact-embed';
       style.textContent = '.arcade-top,.game-intro,.info-panel,.page-footer,.action-note,.campaign-badge{display:none!important}.arcade-shell{width:100%!important;max-width:none!important;margin:0!important;padding:8px!important}.game-layout{display:block!important}.game-card-panel{width:100%!important;margin:0!important;border-radius:12px!important}';
