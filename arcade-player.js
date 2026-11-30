@@ -90,10 +90,6 @@
     try {
       const doc = frame.contentDocument;
       if (!doc) return;
-      if (gameId === 'glyph-siege') {
-        doc.body.classList.add('gamebox-embed');
-        if (!doc.getElementById('overlay')?.hidden) doc.getElementById('overlayAction')?.click();
-      }
       if (doc.getElementById('gamebox-compact-embed')) return;
       const style = doc.createElement('style');
       style.id = 'gamebox-compact-embed';
