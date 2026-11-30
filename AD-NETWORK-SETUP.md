@@ -1,11 +1,11 @@
 # Advertising plan for GameBox Arcade
 
-Google AdSense is the primary ad plan. Playgama remains a separate, secondary source for partner games. The catalog has four reserved banner spaces (top, two breaks in the long list, and bottom). The game pages each have one reserved space below recommendations or below the mini-game board, at least 150 pixels from active play. These are placeholders: they do not request ads or earn revenue yet. No other ad network is connected.
+Google AdSense is the primary ad plan. Playgama remains a separate, secondary source for partner games. The homepage has four reserved banner spaces (top, two breaks in the long list, and bottom); the open-source examples directory and privacy page each have one optional banner placement; game pages each have one reserved space below recommendations or below the mini-game board, at least 150 pixels from active play. These are placeholders: they do not request ads or earn revenue yet. No other ad network is connected.
 
 ## After AdSense approves the site
 
 1. In AdSense, create a **display ad unit** for the site and copy the exact code Google provides. The site already loads the AdSense library for publisher `ca-pub-3642224896936056`, but does not yet have a real ad-unit ID in the page markup.
-2. Add generated unit code to selected reserved placements: `adsenseHomeTop`, the two catalog inline slots, `adsenseHomeBottom`, or `adsensePlayerBelow`. Do not guess an ad slot number or alter Google's generated code. Start with fewer placements, then compare revenue per session, viewability, and game play retention before expanding.
+2. Add generated unit code to selected reserved placements: `adsenseHomeTop`, the two catalog inline slots, `adsenseHomeBottom`, `adsenseExamplesBanner`, `adsensePrivacyBanner`, or `adsensePlayerBelow`. Do not guess an ad slot number or alter Google's generated code. Start with fewer placements, then compare revenue per session, viewability, and game play retention before expanding.
 3. Keep ads clearly labeled and visually separate from game cards and controls. Do not ask visitors to click ads, point at them with graphics, use pop-ups/pop-unders, or automatically refresh them.
 4. Confirm that your publisher ID in `ads.txt` matches the AdSense account. Add another seller line only when an approved provider gives you its exact authorized-seller record.
 5. Check AdSense **Sites** and **Policy center** for approval and policy status. Check impressions and earnings in the account that owns the publisher ID.
