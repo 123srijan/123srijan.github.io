@@ -82,6 +82,106 @@
     error.hidden = false;
     title.textContent = 'Choose a game';
   }
+
+  const feedbackKey = gameId ? `game:${gameId}` : miniId ? `mini:${miniId}` : partnerId ? `partner:${partnerId}` : 'unknown';
+  const feedbackStorageKey = 'gamebox-feedback-v1';
+  const likeButton = document.querySelector('#likeGame');
+  const dislikeButton = document.querySelector('#dislikeGame');
+  const commentButton = document.querySelector('#openComments');
+  const commentsDialog = document.querySelector('#commentsDialog');
+  const commentsTitle = document.querySelector('#commentsTitle');
+  const commentsList = document.querySelector('#commentsList');
+  const commentCount = document.querySelector('#commentCount');
+  const commentForm = document.querySelector('#commentForm');
+  const commentInput = document.querySelector('#commentInput');
+  const rating = document.querySelector('#gameRating');
+  const readFeedback = () => {
+    try { return JSON.parse(localStorage.getItem(feedbackStorageKey) || '{}') || {}; } catch { return {}; }
+  };
+  const feedback = () => readFeedback()[feedbackKey] || { vote: '', rating: 0, comments: [] };
+  const saveFeedback = value => {
+    const all = readFeedback();
+    all[feedbackKey] = value;
+    try { localStorage.setItem(feedbackStorageKey, JSON.stringify(all)); } catch {}
+  };
+  function renderFeedback() {
+    const saved = feedback();
+    for (const [button, vote, activeText, inactiveText] of [[likeButton, 'like', 'Unlike', 'Like'], [dislikeButton, 'dislike', 'Remove dislike', 'Dislike']]) {
+      const active = saved.vote === vote;
+      button?.setAttribute('aria-pressed', String(active));
+      const label = button?.querySelector('span');
+      if (label) label.textContent = active ? activeText : inactiveText;
+    }
+    rating.replaceChildren();
+    for (let value = 1; value <= 5; value++) {
+      const star = document.createElement('button');
+      star.type = 'button';
+      star.className = 'rating-star';
+      star.textContent = value <= Number(saved.rating || 0) ? '★' : '☆';
+      star.setAttribute('aria-label', `${value} ${value === 1 ? 'star' : 'stars'}`);
+      star.setAttribute('aria-pressed', String(Number(saved.rating) === value));
+      star.addEventListener('click', () => {
+        const next = feedback();
+        next.rating = Number(next.rating) === value ? 0 : value;
+        saveFeedback(next);
+        renderFeedback();
+      });
+      rating.append(star);
+    }
+    const amount = Array.isArray(saved.comments) ? saved.comments.length : 0;
+    commentCount.textContent = amount ? `(${amount})` : '';
+    if (!commentsList) return;
+    commentsList.replaceChildren();
+    if (!amount) {
+      const empty = document.createElement('p');
+      empty.className = 'comments-empty';
+      empty.textContent = 'No comments yet. Start the conversation.';
+      commentsList.append(empty);
+    } else {
+      saved.comments.forEach(item => {
+        const card = document.createElement('article');
+        card.className = 'comment-entry';
+        const date = document.createElement('time');
+        date.dateTime = item.date;
+        date.textContent = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(item.date));
+        const body = document.createElement('p');
+        body.textContent = item.text;
+        card.append(date, body);
+        commentsList.append(card);
+      });
+    }
+  }
+  likeButton?.addEventListener('click', () => {
+    const saved = feedback();
+    saved.vote = saved.vote === 'like' ? '' : 'like';
+    saveFeedback(saved);
+    renderFeedback();
+  });
+  dislikeButton?.addEventListener('click', () => {
+    const saved = feedback();
+    saved.vote = saved.vote === 'dislike' ? '' : 'dislike';
+    saveFeedback(saved);
+    renderFeedback();
+  });
+  commentButton?.addEventListener('click', () => {
+    commentsTitle.textContent = `${title.textContent} comments`;
+    renderFeedback();
+    commentsDialog.showModal();
+  });
+  commentForm?.addEventListener('submit', event => {
+    event.preventDefault();
+    const text = commentInput.value.trim();
+    if (!text) return;
+    const saved = feedback();
+    saved.comments = Array.isArray(saved.comments) ? saved.comments : [];
+    saved.comments.push({ text: text.slice(0, 500), date: new Date().toISOString() });
+    saved.comments = saved.comments.slice(-100);
+    saveFeedback(saved);
+    commentInput.value = '';
+    renderFeedback();
+    commentInput.focus();
+  });
+  renderFeedback();
   frame.addEventListener('error', () => { clearTimeout(ownedGameLoadTimer); error.hidden = false; });
   frame.addEventListener('load', () => {
     simplifyOwnedGame();

@@ -13,9 +13,9 @@
   <meta name="theme-color" content="#111b30">
   <meta name="description" content="Play a free browser game in the GameBox Arcade player.">
   <title>Play — GameBox Arcade</title>
-  <link rel="stylesheet" href="arcade-player.css?v=20261201a">
+  <link rel="stylesheet" href="arcade-player.css?v=20261201b">
   <script src="mini-games.js?v=20261201a" defer></script>
-  <script src="arcade-player.js?v=20261201a" defer></script>
+  <script src="arcade-player.js?v=20261201b" defer></script>
 </head>
 <body>
   <header class="player-header">
@@ -33,6 +33,26 @@
         </div>
       </section>
     </div>
+
+    <section class="game-feedback" aria-label="Rate and comment on this game">
+      <div class="feedback-actions" role="group" aria-label="Like or dislike this game">
+        <button id="likeGame" class="feedback-vote" type="button" aria-pressed="false">👍 <span>Like</span></button>
+        <button id="dislikeGame" class="feedback-vote" type="button" aria-pressed="false">👎 <span>Dislike</span></button>
+        <button id="openComments" class="feedback-comment" type="button">💬 Comment <span id="commentCount"></span></button>
+      </div>
+      <div class="rating-control"><span>Your rating</span><div id="gameRating" role="group" aria-label="Rate this game from one to five stars"></div></div>
+    </section>
+
+    <dialog id="commentsDialog" class="comments-dialog" aria-labelledby="commentsTitle">
+      <form method="dialog" class="dialog-top"><div><p class="dialog-kicker">GAMEBOX ARCADE</p><h2 id="commentsTitle">Comments</h2></div><button class="dialog-close" type="submit" aria-label="Close comments">×</button></form>
+      <p class="local-note">Comments and ratings are saved only in this browser on this device. Sign-in and shared comments need a server account system.</p>
+      <div id="commentsList" class="comments-list" aria-live="polite"></div>
+      <form id="commentForm" class="comment-form">
+        <label for="commentInput">Add a comment</label>
+        <textarea id="commentInput" maxlength="500" rows="3" placeholder="Share a helpful, friendly comment…" required></textarea>
+        <div class="comment-submit-row"><span>Up to 500 characters</span><button type="submit">Post comment</button></div>
+      </form>
+    </dialog>
 
     <section class="below-row" aria-label="Advertisement"><div class="below-games"><div id="adsensePlayerBelow" class="ad-slot player-ad-slot" data-ad-placement="player-below" aria-label="Advertisement space"><span>ADVERTISEMENT</span></div></div></section>
   </main>
