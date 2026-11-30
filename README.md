@@ -22,11 +22,22 @@ An original browser arcade hosted on GitHub Pages. Every game card opens a game 
 - ludo-league/: original dice-and-token board game
 - happy-glass/: original draw-to-guide-water puzzle
 - privacy.html: disclosures for local game progress and Google services
+- about.html, contact.html, terms.html, and copyright.html: site identity, contact route, usage terms, and original/partner game ownership notes
+- 404.html: helpful recovery links for unavailable pages
+- site-info.css: shared responsive styling for the site information pages
 - ads.txt: existing AdSense seller declaration
 
 ## Playgama partner catalog
 
-`playgama-games.json` contains 311 partner games: the original 61 plus 250 more from the signed-in Playgama catalog export. `playgama.js` creates searchable game cards and `arcade-player.html` plays the selected game on this site. The games are served by Playgama and its game partners, not hosted by this repository.
+`playgama-games.json` contains 311 partner games: the original 61 plus 250 more from the signed-in Playgama catalog export. `playgama.js` creates searchable game cards and `arcade-player.html` plays the selected game on this site. The games are served by Playgama and its game partners, not hosted by this repository. The homepage renders 48 matching cards at a time; search and filters still cover the full catalog.
+
+## Adding games
+
+- **Partner catalog:** Export the catalog from the approved partner account and update `playgama-games.json`. Keep the provider's title, ID, HTTPS game URL, image, description, and genre fields. New game hosts must be reviewed and added to the allowlists in `playgama.js`, `playgama-play.js`, and `arcade-player.js`. Confirm the provider's distribution and advertising terms before monetizing those game pages.
+- **Mini-game using an existing mechanic:** Add a definition to the `GAMES` list in `mini-games.js` with a unique ID, title, emoji, supported mode, category, and color. The homepage card and player link are generated from that list. The shared mode supplies controls and instructions.
+- **New original game:** Add the playable game files and instructions, add its homepage card and player route, update the player's `owned` list and route map in `arcade-player.js`, and add its public URL to `sitemap.xml`.
+
+Game cards are now paged to reduce the amount of page layout and interaction setup at once. Run `node --check` on changed JavaScript and verify any new internal links before publishing.
 
 ## GDevelop open-source examples
 

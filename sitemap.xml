@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://123srijan.github.io/</loc></url>
+<url><loc>https://123srijan.github.io/about.html</loc></url>
+<url><loc>https://123srijan.github.io/contact.html</loc></url>
+<url><loc>https://123srijan.github.io/terms.html</loc></url>
+<url><loc>https://123srijan.github.io/copyright.html</loc></url>
 <url><loc>https://123srijan.github.io/gdevelop-examples.html</loc></url>
 <url><loc>https://123srijan.github.io/firefly-frenzy/</loc></url>
 <url><loc>https://123srijan.github.io/star-patrol/</loc></url>

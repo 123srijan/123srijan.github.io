@@ -176,3 +176,9 @@ body{background:radial-gradient(ellipse at 12% 4%,#f4ffff 0 10%,transparent 34%)
 .turbo-lane{position:absolute;z-index:1;left:54%;top:52%;width:48%;height:3px;background:#fff9;transform:rotate(-18deg);box-shadow:0 0 10px #ffffff99}
 @keyframes turboCruise{0%,100%{translate:0 0}50%{translate:-4px -7px}}
 @media(prefers-reduced-motion:reduce){.turbo-car{animation:none}}
+.partner-game-card .game-card-meta{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.load-more-games{display:block;margin:18px auto 24px;padding:12px 20px;border:1px solid #9ac9a8;border-radius:999px;background:#fff;color:#315d49;font:inherit;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 3px 0 #88b89a30}
+.load-more-games:hover{background:#f2fff4;transform:translateY(-1px)}
+.load-more-games[hidden]{display:none}
+body::before{animation:none}
+#gameGrid .game-tile,#gameGrid .game-card,#gameGrid .game-art *,#gameGrid .game-art::before,#gameGrid .game-art::after{animation:none}

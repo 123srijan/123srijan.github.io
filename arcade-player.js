@@ -28,6 +28,7 @@
   const actionButtons = [...document.querySelectorAll('[data-reaction]')];
   const preferenceKey = 'gamebox-library-v1';
   let partnerGames = [];
+  let ownedGameLoadTimer;
 
   function safeInternal(path) {
     const url = new URL(path, location.href);
@@ -100,7 +101,23 @@
       actionTitle.textContent = current.title;
       gameBadge.textContent = current.emoji;
       const path = safeInternal(current.mini ? `mini-game.html?game=${encodeURIComponent(current.id)}` : routes[current.id]);
-      if (path) { frame.src = path; return; }
+      if (path) {
+        error.hidden = true;
+        clearTimeout(ownedGameLoadTimer);
+        frame.src = path;
+        ownedGameLoadTimer = setTimeout(() => {
+          try {
+            const doc = frame.contentDocument;
+            const pageText = `${doc?.title || ''} ${doc?.body?.innerText || ''}`;
+            if (!doc || /(^|\b)(404|page not found|file not found)(\b|$)/i.test(pageText)) {
+              error.hidden = false;
+            }
+          } catch {
+            error.hidden = false;
+          }
+        }, 12000);
+        return;
+      }
     }
     if (partnerId) {
       fetch('playgama-games.json').then(response => {
@@ -114,6 +131,7 @@
         gameBadge.textContent = '🎮';
         const path = safeInternal(`playgama-play.html?id=${encodeURIComponent(selected.id)}`);
         if (!path) throw new Error('Invalid game path');
+        error.hidden = true;
         frame.src = path;
       }).catch(() => { error.hidden = false; title.textContent = 'Game unavailable'; });
       return;
@@ -121,8 +139,20 @@
     error.hidden = false;
     title.textContent = 'Choose a game';
   }
-  frame.addEventListener('error', () => { error.hidden = false; });
-  frame.addEventListener('load', simplifyOwnedGame);
+  frame.addEventListener('error', () => { clearTimeout(ownedGameLoadTimer); error.hidden = false; });
+  frame.addEventListener('load', () => {
+    simplifyOwnedGame();
+    if (!partnerId) {
+      clearTimeout(ownedGameLoadTimer);
+      try {
+        const doc = frame.contentDocument;
+        const pageText = `${doc?.title || ''} ${doc?.body?.innerText || ''}`;
+        error.hidden = !(!doc || /(^|\b)(404|page not found|file not found)(\b|$)/i.test(pageText));
+      } catch {
+        error.hidden = false;
+      }
+    }
+  });
   renderRecommendations();
   chooseGame();
   function getPreferenceKey() {

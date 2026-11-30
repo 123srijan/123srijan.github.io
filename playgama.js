@@ -38,7 +38,7 @@
     const art = document.createElement('span');
     art.className = 'game-art partner-game-art';
     const image = document.createElement('img');
-    image.src = game.image;
+    image.dataset.src = game.image;
     image.alt = '';
     image.loading = 'lazy';
     image.referrerPolicy = 'no-referrer';
@@ -46,11 +46,17 @@
 
     const copy = document.createElement('span');
     copy.className = 'game-card-copy';
+    if (game.description) {
+      const description = document.createElement('span');
+      description.className = 'game-card-meta';
+      description.textContent = game.description;
+      copy.append(description);
+    }
     const play = document.createElement('span');
     play.className = 'play-link';
     play.textContent = 'PLAY';
-    card.append(art, copy);
     copy.append(play);
+    card.append(art, copy);
     return card;
   }
 
@@ -67,8 +73,9 @@
         fragment.append(card);
       }
       if (!fragment.childElementCount) throw new Error('No playable entries were found in the catalog.');
-      grid.append(fragment);
-      document.dispatchEvent(new CustomEvent('arcade:catalog-updated'));
+      document.dispatchEvent(new CustomEvent('arcade:catalog-updated', {
+        detail: { cards: [...fragment.querySelectorAll('.game-card')] }
+      }));
     })
     .catch(error => {
       console.error('Playgama catalog could not load:', error);
