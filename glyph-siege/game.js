@@ -218,4 +218,5 @@
   ui.sound.addEventListener('click', () => { soundOn = !soundOn; ui.sound.textContent = soundOn ? 'Sound on' : 'Sound off'; ui.sound.setAttribute('aria-pressed', String(soundOn)); if (soundOn) beep(); });
   window.addEventListener('resize', fitCanvas);
   ui.overlay.hidden = false; updateHud(); fitCanvas();
+  if (window.matchMedia?.('(max-height: 650px)').matches) reset();
 })();
