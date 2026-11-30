@@ -49,6 +49,16 @@
 
 @media(max-width:680px){.center-column{order:1}.left-rail{order:2}.right-rail{order:3}}
 
+.dashboard{max-width:1250px}
+.dashboard-grid{height:auto;min-height:0;grid-template-columns:minmax(0,1fr)!important;gap:0}
+.left-rail,.right-rail{display:none!important}
+.center-column{width:100%;max-width:1120px;height:min(78vh,900px);min-height:420px;margin:0 auto;gap:0}
+.game-frame-wrap{height:100%!important;min-height:0;border-radius:16px}
+.game-actionbar{display:none!important}
+.below-row{max-width:1120px;margin:14px auto 0}
+.below-games{padding:0;border:0;background:transparent}
+@media(max-width:680px){.dashboard{height:auto;min-height:0}.center-column{height:74vh;min-height:420px}.game-frame-wrap{height:100%!important}.below-row{margin-top:9px}}
+
 /* Quiet in-game chrome: show game artwork and play controls only. */
 .recommendation-card{flex-direction:column;justify-content:center;gap:4px;min-height:68px;text-align:center}
 .recommendation-title{min-height:14px;display:flex;align-items:center;justify-content:center;margin:0}

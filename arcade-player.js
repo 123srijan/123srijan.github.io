@@ -24,66 +24,11 @@
   const frame = document.querySelector('#gameFrame');
   const error = document.querySelector('#loadError');
   const fullscreen = document.querySelector('#fullscreenGame');
-  const actionTitle = document.querySelector('#actionGameTitle');
-  const gameBadge = document.querySelector('#gameBadge');
-  const actionButtons = [...document.querySelectorAll('[data-reaction]')];
-  const preferenceKey = 'gamebox-library-v1';
-  let partnerGames = [];
   let ownedGameLoadTimer;
 
   function safeInternal(path) {
     const url = new URL(path, location.href);
     return url.origin === location.origin ? url.href : null;
-  }
-  function makeRecommendation(game, kind='owned') {
-    const card = document.createElement('a');
-    card.className = 'recommendation-card';
-    card.setAttribute('aria-label', `Play ${game.title}`);
-    const destination = game.mini
-      ? `arcade-player.html?mini=${encodeURIComponent(game.id)}`
-      : kind === 'partner'
-      ? `arcade-player.html?partner=${encodeURIComponent(game.id)}`
-      : `arcade-player.html?game=${encodeURIComponent(game.id)}`;
-    card.href = safeInternal(destination) || 'index.html#games';
-    const art = document.createElement('span');
-    art.className = 'recommendation-art';
-    const name = document.createElement('span');
-    name.className = 'recommendation-title';
-    const play = document.createElement('span');
-    play.className = 'recommendation-play';
-    play.textContent = 'PLAY';
-    name.append(play);
-    if (kind === 'partner' && game.image) {
-      const image = document.createElement('img');
-      image.src = game.image;
-      image.alt = '';
-      image.loading = 'lazy';
-      image.referrerPolicy = 'no-referrer';
-      image.className = 'partner-thumb';
-      art.append(image);
-    } else {
-      art.textContent = game.emoji || '🎮';
-      art.style.setProperty('--art-a', game.a || '#4c57b9');
-      art.style.setProperty('--art-b', game.b || '#c45b9a');
-    }
-    card.append(art, name);
-    return card;
-  }
-  function renderRecommendations() {
-    const shelves = ['#leftRecommendations','#rightRecommendations','#bottomRecommendations'].map(selector => document.querySelector(selector));
-    shelves.forEach((shelf, index) => {
-      if (!shelf) return;
-      const originalGames = [...owned.filter(game => game.id !== gameId), ...miniGames.filter(game => game.id !== miniId)];
-      const partnerPicks = partnerGames.filter(game => String(game.id) !== String(partnerId));
-      const candidates = [];
-      for (let i = 0; i < Math.max(originalGames.length, partnerPicks.length); i++) {
-        if (originalGames[i]) candidates.push({ game: originalGames[i], kind: 'owned' });
-        if (partnerPicks[i]) candidates.push({ game: partnerPicks[i], kind: 'partner' });
-      }
-      const offset = [0, 5, 10][index];
-      const amount = [5, 5, 18][index];
-      candidates.slice(offset, offset + amount).forEach(item => shelf.append(makeRecommendation(item.game, item.kind)));
-    });
   }
   function simplifyOwnedGame() {
     try {
@@ -99,8 +44,6 @@
   function chooseGame() {
     if (current) {
       title.textContent = current.title;
-      actionTitle.textContent = current.title;
-      gameBadge.textContent = current.emoji;
       const path = safeInternal(current.mini ? `mini-game.html?game=${encodeURIComponent(current.id)}` : routes[current.id]);
       if (path) {
         error.hidden = true;
@@ -128,8 +71,6 @@
         const selected = games.find(item => String(item.id) === partnerId);
         if (!selected) throw new Error('Game not found');
         title.textContent = selected.title;
-        actionTitle.textContent = selected.title;
-        gameBadge.textContent = '🎮';
         const path = safeInternal(`playgama-play.html?id=${encodeURIComponent(selected.id)}`);
         if (!path) throw new Error('Invalid game path');
         error.hidden = true;
@@ -154,50 +95,7 @@
       }
     }
   });
-  renderRecommendations();
   chooseGame();
-  function getPreferenceKey() {
-    if (gameId) return `arcade-player.html?game=${encodeURIComponent(gameId)}`;
-    if (miniId) return `arcade-player.html?mini=${encodeURIComponent(miniId)}`;
-    if (partnerId) return `arcade-player.html?partner=${encodeURIComponent(partnerId)}`;
-    return '';
-  }
-  function readPreferences() {
-    try { return JSON.parse(localStorage.getItem(preferenceKey) || '{}') || {}; } catch { return {}; }
-  }
-  function updateActionButtons() {
-    const saved = readPreferences()[getPreferenceKey()] || {};
-    actionButtons.forEach(button => {
-      const kind = button.dataset.reaction;
-      const active = kind === 'favorite' ? Boolean(saved.favorite) : saved.reaction === kind;
-      button.setAttribute('aria-pressed', String(active));
-      if (kind === 'favorite') button.firstChild.textContent = active ? '★ ' : '☆ ';
-    });
-  }
-  actionButtons.forEach(button => button.addEventListener('click', () => {
-    const key = getPreferenceKey();
-    if (!key) return;
-    const preferences = readPreferences();
-    const saved = preferences[key] || {};
-    const kind = button.dataset.reaction;
-    if (kind === 'favorite') saved.favorite = !saved.favorite;
-    else saved.reaction = saved.reaction === kind ? '' : kind;
-    preferences[key] = saved;
-    try { localStorage.setItem(preferenceKey, JSON.stringify(preferences)); } catch {}
-    updateActionButtons();
-  }));
-  updateActionButtons();
-  fetch('playgama-games.json').then(response => response.ok ? response.json() : []).then(games => {
-    const allowedHosts = new Set(['playgama.com','deadlydescent.net','mrracer.online','blockblastmaster.io','snake-2048.com','stickmankombat.io']);
-    partnerGames = games.filter(game => {
-      try { const url = new URL(game.gameURL); return url.protocol === 'https:' && allowedHosts.has(url.hostname) && game.title; } catch { return false; }
-    }).sort((a, b) => {
-      const featured = title => /arrow|bus parking|park tycoon|perfect makeover|pick me up|war survival z|tele.?explorer/i.test(title) ? 1 : 0;
-      return featured(b.title) - featured(a.title);
-    }).slice(0, 60);
-    ['#leftRecommendations','#rightRecommendations','#bottomRecommendations'].forEach(selector => document.querySelector(selector).replaceChildren());
-    renderRecommendations();
-  }).catch(() => {});
   fullscreen?.addEventListener('click', () => {
     if (frame.requestFullscreen) frame.requestFullscreen();
   });

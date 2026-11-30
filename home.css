@@ -197,3 +197,47 @@ body::before{animation:none}
 @media(max-width:760px){.site-header{height:auto;min-height:76px;flex-wrap:wrap;justify-content:center;padding:8px 14px 10px;gap:7px}.site-header .brand{width:100%;justify-content:center}.site-nav{width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:0}.site-nav a{min-height:34px;display:grid;align-content:center;justify-items:center;gap:0;font-size:15px}.site-nav a small{font-size:7px}.install-app{width:100%;min-height:34px;padding:5px 3px;font-size:9px}}
 @media(max-width:390px){.site-nav{gap:2px}.site-nav a{font-size:14px}.site-nav a small{font-size:6px}.install-app{font-size:8px}}
 .install-status{position:fixed;z-index:60;right:16px;bottom:16px;width:min(360px,calc(100% - 32px));margin:0;border:1px solid #e2c878;border-radius:14px;background:#fff9df;box-shadow:0 12px 32px #37255b30}
+
+/* Keep navigation and play controls in the normal page flow. */
+@media(min-width:761px){
+  .site-header{position:relative;inset:auto;width:auto;height:76px;margin:0 auto;padding:0 34px;flex-direction:row;justify-content:space-between;border:0;border-radius:0;box-shadow:none}
+  .site-header .brand{width:auto;flex-direction:row;gap:10px;font-size:14px;letter-spacing:.1em}
+  .site-header .brand-symbol{width:31px;height:31px;border-radius:10px;background:var(--ink);color:var(--yellow);font-size:20px}
+  .site-header .brand-accent{color:#638076}
+  .site-nav{width:auto;display:flex;align-items:center;gap:20px;border:0;padding:0}
+  .site-nav a{min-height:0;display:flex;align-items:center;gap:6px;color:#244e66;font-size:13px}
+  .site-nav a small{font-size:12px}
+  .site-nav .install-app{width:auto;min-height:34px;padding:8px 12px;font-size:11px}
+  .hero{position:relative;height:auto;max-width:920px;margin:0 auto;padding:43px 24px 28px}
+  .hero h1,.hero-copy,.hero>.eyebrow{display:block}
+  .search-form,.category-list{position:relative;inset:auto;top:auto;left:auto;right:auto;width:min(100%,515px);margin:0 auto}
+  .category-list{width:auto;margin:16px auto 0;justify-content:center}
+  .library{width:auto;max-width:1240px;margin:0 auto;padding:14px 30px 50px}
+  .library-heading{margin:0 0 16px}
+}
+.collection-filters,.game-reactions{display:none!important}
+.game-grid{grid-template-columns:repeat(auto-fill,minmax(205px,1fr));grid-auto-rows:auto;grid-auto-flow:row;gap:16px}
+.game-tile{grid-column:auto!important;grid-row:auto!important;min-height:0;overflow:hidden;border-radius:18px}
+.game-tile .game-card{height:100%;min-height:0;border-radius:18px;overflow:hidden}
+.game-tile .game-art,.game-tile:nth-child(10n + 1) .game-art,.game-tile:nth-child(10n + 7) .game-art{height:165px;min-height:165px;flex:none}
+.game-tile .game-card-copy{min-height:148px;justify-content:flex-start;padding:13px 14px 14px}
+.game-tile .game-card-title{font-size:16px}
+.game-tile .game-card-meta{min-height:34px}
+.game-tile .play-link{width:100%;min-height:38px;margin-top:auto;padding:9px 12px;border:0;border-radius:999px;background:#ff806d;color:#fff;font-size:12px;letter-spacing:.08em;box-shadow:0 4px 0 #dc5f57}
+.game-tile .play-link span{display:inline}
+.game-tile:hover .play-link{background:#ed655e}
+.game-tile .game-art{transition:filter .2s,background-size .25s}
+.game-tile:hover .game-art,.game-tile:focus-within .game-art{filter:saturate(1.12)}
+#gameGrid .game-card:hover .emoji-mascot,#gameGrid .game-card:focus-visible .emoji-mascot{animation:mascotJump .48s ease-in-out infinite alternate}
+.game-scroll-sentinel{height:1px;grid-column:1/-1}
+.catalog-ad-tile{grid-column:1/-1}
+@media(max-width:760px){
+  .game-grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));grid-auto-rows:auto;gap:10px}
+  .game-tile .game-art,.game-tile:nth-child(10n + 1) .game-art,.game-tile:nth-child(10n + 7) .game-art{height:132px;min-height:132px}
+  .game-tile .game-card-copy{min-height:147px;padding:10px}
+  .game-tile .game-card-title{font-size:14px}
+  .game-tile .game-card-meta{font-size:10px}
+  .game-tile .play-link{min-height:36px;margin-top:auto;padding:8px;font-size:11px}
+}
+@media(max-width:380px){.game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.game-tile .game-art,.game-tile:nth-child(10n + 1) .game-art,.game-tile:nth-child(10n + 7) .game-art{height:112px;min-height:112px}}
+@media(prefers-reduced-motion:reduce){#gameGrid .game-card:hover .emoji-mascot,#gameGrid .game-card:focus-visible .emoji-mascot{animation:none}.game-tile .game-art{transition:none}}

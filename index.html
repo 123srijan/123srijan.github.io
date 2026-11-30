@@ -57,12 +57,6 @@
         <button class="category-chip" type="button" data-filter="arcade" aria-pressed="false">Arcade</button>
         <button class="category-chip" type="button" data-filter="brain" aria-pressed="false">Brain</button>
       </div>
-      <div class="collection-filters" role="group" aria-label="Your game library">
-        <button class="collection-chip active" type="button" data-collection="all" aria-pressed="true">All</button>
-        <button class="collection-chip" type="button" data-collection="liked" aria-pressed="false">👍 Liked</button>
-        <button class="collection-chip" type="button" data-collection="disliked" aria-pressed="false">👎 Disliked</button>
-        <button class="collection-chip" type="button" data-collection="favorites" aria-pressed="false">★ Favorites</button>
-      </div>
       <div class="hero-orbit" aria-hidden="true"><span>✳</span><i></i><b></b></div>
     </section>
 
@@ -104,7 +98,7 @@
           <div class="game-card-copy"><span class="game-category">COMEDY · BRAIN</span><span class="game-card-title">Desi Dialogue Duel</span><span class="game-card-meta">Match fresh, fictional one-liners to their chaotic characters.</span><span class="play-link">Play the quiz <span aria-hidden="true">↗</span></span></div>
         </a>
       </div>
-      <button id="loadMoreGames" class="load-more-games" type="button" hidden>Load more games</button>
+      <div id="gameScrollSentinel" class="game-scroll-sentinel" aria-hidden="true"></div>
       <div id="adsenseHomeBottom" class="ad-slot adsense-slot home-network-ad" data-ad-placement="catalog-bottom" aria-label="Advertisement space"><span>ADVERTISEMENT</span></div>
       <p id="emptyState" class="empty-state" hidden>No games match that search. Try another title or category.</p>
       <p class="partner-status" id="partnerStatus" role="status" hidden></p>

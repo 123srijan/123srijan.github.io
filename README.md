@@ -49,7 +49,7 @@ The new browser games are original GameBox creations. Desi Dialogue Duel uses fi
 
 ## Advertising
 
-The homepage has five reserved display-ad placements. The GDevelop examples directory and Privacy page each have one optional banner placement. Game pages have one more space below recommendations or below the mini-game board, well away from active play. All are inactive placeholders until real ad units are installed; they do not earn revenue yet. See [AD-NETWORK-SETUP.md](AD-NETWORK-SETUP.md) for the AdSense-first plan and [PARTNER-NETWORK-SETUP.md](PARTNER-NETWORK-SETUP.md) for partner catalog details.
+The homepage has five reserved display-ad placements. The GDevelop examples directory and Privacy page each have one optional banner placement. The player page has one space below the game, well away from active play. All are inactive placeholders until real ad units are installed; they do not earn revenue yet. See [AD-NETWORK-SETUP.md](AD-NETWORK-SETUP.md) for the AdSense-first plan and [PARTNER-NETWORK-SETUP.md](PARTNER-NETWORK-SETUP.md) for partner catalog details.
 
 See [GAMEPLAY-GUIDE.md](GAMEPLAY-GUIDE.md) for the mini-game rules and controls, plus the distinction between original games and licensed partner titles.
 
