@@ -1,6 +1,8 @@
 (() => {
   const canvas = document.querySelector('#field');
   const ctx = canvas.getContext('2d');
+  const embedded = Boolean(window.frameElement);
+  document.body.classList.toggle('gamebox-embed', embedded);
   const $ = selector => document.querySelector(selector);
   const ui = { wave: $('#wave'), gold: $('#gold'), lives: $('#lives'), stops: $('#stops'), banner: $('#banner'), overlay: $('#overlay'), overlayTitle: $('#overlayTitle'), overlayCopy: $('#overlayCopy'), overlayAction: $('#overlayAction'), start: $('#waveButton'), pause: $('#pause'), restart: $('#restart'), sell: $('#sell'), sound: $('#sound') };
   const W = 960, H = 560, towerTypes = {
@@ -218,5 +220,5 @@
   ui.sound.addEventListener('click', () => { soundOn = !soundOn; ui.sound.textContent = soundOn ? 'Sound on' : 'Sound off'; ui.sound.setAttribute('aria-pressed', String(soundOn)); if (soundOn) beep(); });
   window.addEventListener('resize', fitCanvas);
   ui.overlay.hidden = false; updateHud(); fitCanvas();
-  if (window.matchMedia?.('(max-height: 650px)').matches) reset();
+  if (embedded) reset();
 })();

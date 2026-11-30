@@ -1,0 +1,134 @@
+html,
+body.gamebox-embed {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+body.gamebox-embed .shell {
+  display: grid;
+  grid-template-rows: 32px minmax(0, 1fr);
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+body.gamebox-embed .top {
+  height: 32px;
+  padding: 0 10px;
+}
+
+body.gamebox-embed .game-card {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100%;
+  min-height: 0;
+  border-radius: 0;
+}
+
+body.gamebox-embed .intro {
+  min-width: 0;
+  align-items: center;
+  padding: 6px 10px;
+  gap: 8px;
+}
+
+body.gamebox-embed .lede,
+body.gamebox-embed .help {
+  display: none;
+}
+
+body.gamebox-embed .intro h1 {
+  margin: 2px 0;
+  font-size: clamp(18px, 3vw, 25px);
+}
+
+body.gamebox-embed .stats {
+  width: auto;
+  flex: 0 0 auto;
+  gap: clamp(5px, 1.5vw, 14px);
+}
+
+body.gamebox-embed .stats span { font-size: 7px; }
+body.gamebox-embed .stats b { font-size: 13px; }
+
+body.gamebox-embed .playfield-wrap {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+body.gamebox-embed .playfield-wrap canvas {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: fill;
+}
+
+body.gamebox-embed .controls {
+  min-height: 0;
+  align-items: center;
+  padding: 5px 7px;
+  gap: 5px;
+}
+
+body.gamebox-embed .tower-palette,
+body.gamebox-embed .action-group {
+  min-width: 0;
+  gap: 4px;
+}
+
+body.gamebox-embed .tower-option {
+  min-width: 0;
+  min-height: 34px;
+  padding: 3px 6px;
+  gap: 4px;
+}
+
+body.gamebox-embed .tower-option small { font-size: 7px; }
+body.gamebox-embed .tower-symbol { width: 22px; height: 22px; }
+
+body.gamebox-embed .primary-button,
+body.gamebox-embed .secondary-button {
+  min-width: 0;
+  min-height: 32px;
+  padding: 0 7px;
+  font-size: 9px;
+}
+
+@media (max-width: 760px) {
+  body.gamebox-embed .intro {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3px;
+    padding: 5px 8px;
+  }
+
+  body.gamebox-embed .intro > div:first-child {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 7px;
+  }
+
+  body.gamebox-embed .eyebrow { font-size: 7px; }
+  body.gamebox-embed .stats { width: 100%; justify-content: space-between; }
+  body.gamebox-embed .stats span { font-size: 6px; }
+  body.gamebox-embed .stats b { font-size: 11px; }
+
+  body.gamebox-embed .controls {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 4px;
+    gap: 3px;
+  }
+
+  body.gamebox-embed .tower-palette { justify-content: stretch; gap: 3px; }
+  body.gamebox-embed .tower-option { flex: 1; padding: 2px; }
+  body.gamebox-embed .action-group { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; }
+  body.gamebox-embed .primary-button,
+  body.gamebox-embed .secondary-button { padding: 0 3px; font-size: 8px; }
+}
