@@ -86,10 +86,10 @@ else {
 }
 
 const home = fs.readFileSync('index.html', 'utf8');
-const publisher = home.match(/ca-pub-[0-9]+/)?.[0];
+const publisher = home.match(/ca-pub-([0-9]+)/)?.[1];
 const adsTxt = fs.existsSync('ads.txt') ? fs.readFileSync('ads.txt', 'utf8') : '';
 if (!adsTxt.trim()) errors.push('ads.txt is missing or empty');
-else if (publisher && !adsTxt.includes(publisher)) errors.push('ads.txt publisher ID does not match index.html');
+else if (publisher && !adsTxt.includes('pub-' + publisher)) errors.push('ads.txt publisher ID does not match index.html');
 
 const robots = fs.existsSync('robots.txt') ? fs.readFileSync('robots.txt', 'utf8') : '';
 if (!/User-agent:\s*\*/i.test(robots) || !/Allow:\s*\//i.test(robots)) errors.push('robots.txt does not explicitly allow public crawling');
