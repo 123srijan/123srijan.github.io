@@ -288,8 +288,6 @@
   // The public catalog now focuses on original GameBox games.
   partnerGames = [];
   renderRecommendations();
-  }).catch(() => {});
-  renderRecommendations();
   chooseGame();
   const frameWrap = document.querySelector('.game-frame-wrap');
   const minimizeButton = document.querySelector('#minimizeGame');
