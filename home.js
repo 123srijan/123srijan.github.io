@@ -95,12 +95,8 @@
     [...grid.querySelectorAll('.game-card')].forEach(addCard);
     const originals = entries.filter(entry => !entry.partner);
     const partners = entries.filter(entry => entry.partner);
-    const ordered = [];
-    for (let i = 0; i < Math.max(originals.length, partners.length); i++) {
-      if (originals[i]) ordered.push(originals[i]);
-      if (partners[i]) ordered.push(partners[i]);
-    }
-    entries.splice(0, entries.length, ...ordered);
+    // Keep GameBox originals and mini-game variations together before the clearly labelled partner catalogue.
+    entries.splice(0, entries.length, ...originals, ...partners);
     visibleLimit = pageSize;
     update();
   }
