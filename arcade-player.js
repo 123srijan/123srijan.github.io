@@ -299,7 +299,7 @@
   chooseGame();
   const frameWrap = document.querySelector('.game-frame-wrap');
   const minimizeButton = document.querySelector('#minimizeGame');
-  const backButton = document.querySelector('#backFromGame');
+  const backLink = document.querySelector('.back-link');
   const centerColumn = document.querySelector('.center-column');
   let isMinimized = false;
 
@@ -307,33 +307,51 @@
     const active = document.fullscreenElement === frameWrap;
     if (!fullscreen) return;
     fullscreen.textContent = active ? '⤢' : '⛶';
-    fullscreen.setAttribute('aria-label', active ? 'Exit fullscreen' : 'Maximize game');
-    fullscreen.title = active ? 'Exit fullscreen' : 'Maximize game';
+    fullscreen.setAttribute('aria-label', active ? 'Exit fullscreen' : 'Enter fullscreen');
+    fullscreen.title = active ? 'Exit fullscreen (Esc)' : 'Enter fullscreen';
   }
 
   fullscreen?.addEventListener('click', async () => {
     try {
-      if (document.fullscreenElement === frameWrap) await document.exitFullscreen();
-      else if (frameWrap?.requestFullscreen) await frameWrap.requestFullscreen();
+      if (document.fullscreenElement === frameWrap) {
+        await document.exitFullscreen();
+      } else if (frameWrap?.requestFullscreen) {
+        await frameWrap.requestFullscreen();
+      } else {
+        // Fallback for browsers with limited Fullscreen API support.
+        frameWrap?.classList.toggle('player-expanded');
+      }
     } catch (err) {
-      console.warn('Fullscreen was not allowed by this browser:', err);
+      console.warn('Fullscreen request was rejected by the browser:', err);
     }
   });
   document.addEventListener('fullscreenchange', updateFullscreenControl);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {});
+    }
+  });
 
   minimizeButton?.addEventListener('click', () => {
     isMinimized = !isMinimized;
     centerColumn?.classList.toggle('game-minimized', isMinimized);
     minimizeButton.textContent = isMinimized ? '＋' : '−';
+    minimizeButton.setAttribute('aria-expanded', String(!isMinimized));
     minimizeButton.setAttribute('aria-label', isMinimized ? 'Restore game' : 'Minimize game');
     minimizeButton.title = isMinimized ? 'Restore game' : 'Minimize game';
-    if (isMinimized && document.fullscreenElement === frameWrap) document.exitFullscreen().catch(() => {});
+    if (isMinimized && document.fullscreenElement === frameWrap) {
+      document.exitFullscreen().catch(() => {});
+    }
   });
 
-  backButton?.addEventListener('click', () => {
-    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-    if (window.history.length > 1) window.history.back();
-    else window.location.href = 'index.html#games';
+  // Keep a real, keyboard-accessible link to the games list. Do not depend on
+  // browser history, which may be empty when a player opens a game directly.
+  backLink?.addEventListener('click', event => {
+    if (document.fullscreenElement === frameWrap) {
+      event.preventDefault();
+      document.exitFullscreen().catch(() => {});
+      window.location.assign(backLink.href);
+    }
   });
   updateFullscreenControl();
-})();;
+})();;;
