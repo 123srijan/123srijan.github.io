@@ -21,16 +21,12 @@ function walk(dir) {
 }
 walk(root);
 
-function attr(html, name) {
-  const re = new RegExp('\\b' + name + '\\s*=\\s*["\\']([^"\\']+)["\\']', 'i');
-  return html.match(re)?.[1] || '';
-}
 function isNoindex(html) {
-  const robots = html.match(/<meta\\s+[^>]*name=["']robots["'][^>]*content=["']([^"']+)["']/i)?.[1] || '';
+  const robots = html.match(/<meta\s+[^>]*name=["']robots["'][^>]*content=["']([^"']+)["']/i)?.[1] || '';
   return /noindex/i.test(robots);
 }
 function resolveLocal(from, raw) {
-  if (/^(?:https?:)?\\/\\//i.test(raw) || /^(?:mailto:|tel:|javascript:|data:|blob:|#)/i.test(raw)) return null;
+  if (/^(?:https?:)?\/\//i.test(raw) || /^(?:mailto:|tel:|javascript:|data:|blob:|#)/i.test(raw)) return null;
   const pathname = raw.split(/[?#]/, 1)[0];
   if (!pathname) return null;
   let target = pathname.startsWith('/')
@@ -44,15 +40,15 @@ function resolveLocal(from, raw) {
 
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
-  const title = html.match(/<title[^>]*>([\\s\\S]*?)<\\/title>/i)?.[1]?.trim();
+  const title = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.trim();
   if (!isNoindex(html)) {
     if (!title) errors.push(file + ': missing title');
-    if (!/<meta\\s+[^>]*name=["']description["']/i.test(html)) errors.push(file + ': missing meta description');
-    if (!/<link\\s+[^>]*rel=["']canonical["']/i.test(html)) errors.push(file + ': missing canonical URL');
-    if (!/<h1\\b/i.test(html)) errors.push(file + ': missing H1');
+    if (!/<meta\s+[^>]*name=["']description["']/i.test(html)) errors.push(file + ': missing meta description');
+    if (!/<link\s+[^>]*rel=["']canonical["']/i.test(html)) errors.push(file + ': missing canonical URL');
+    if (!/<h1\b/i.test(html)) errors.push(file + ': missing H1');
   }
 
-  for (const match of html.matchAll(/\\b(?:href|src|data-src)=["']([^"']+)["']/gi)) {
+  for (const match of html.matchAll(/\b(?:href|src|data-src)=["']([^"']+)["']/gi)) {
     const raw = match[1];
     const target = resolveLocal(file, raw);
     if (target && !fs.existsSync(path.join(root, target))) {
@@ -78,10 +74,10 @@ if (!fs.existsSync(sitemapPath)) errors.push('sitemap.xml is missing');
 else {
   const xml = fs.readFileSync(sitemapPath, 'utf8');
   if (!xml.includes('<urlset') || !xml.includes('</urlset>')) errors.push('sitemap.xml: malformed urlset wrapper');
-  for (const match of xml.matchAll(/<loc>([^<]+)<\\/loc>/g)) {
+  for (const match of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
     try {
       const url = new URL(match[1]);
-      let target = path.join(root, decodeURIComponent(url.pathname.replace(/^\\//, '')));
+      let target = path.join(root, decodeURIComponent(url.pathname.replace(/^\//, '')));
       if (url.pathname.endsWith('/')) target = path.join(target, 'index.html');
       if (!fs.existsSync(target)) errors.push('sitemap URL has no local file: ' + match[1]);
       else if (isNoindex(fs.readFileSync(target, 'utf8'))) errors.push('noindex page is listed in sitemap: ' + match[1]);
@@ -95,9 +91,13 @@ const adsTxt = fs.existsSync('ads.txt') ? fs.readFileSync('ads.txt', 'utf8') : '
 if (!adsTxt.trim()) errors.push('ads.txt is missing or empty');
 else if (publisher && !adsTxt.includes(publisher)) errors.push('ads.txt publisher ID does not match index.html');
 
+const robots = fs.existsSync('robots.txt') ? fs.readFileSync('robots.txt', 'utf8') : '';
+if (!/User-agent:\s*\*/i.test(robots) || !/Allow:\s*\//i.test(robots)) errors.push('robots.txt does not explicitly allow public crawling');
+if (!robots.includes('https://123srijan.github.io/sitemap.xml')) errors.push('robots.txt does not reference the canonical sitemap');
+
 if (errors.length) {
   console.error('Site audit failed with ' + errors.length + ' issue(s):');
   for (const error of errors) console.error(' - ' + error);
   process.exit(1);
 }
-console.log('Site audit passed: ' + htmlFiles.length + ' HTML pages, ' + jsFiles.length + ' JavaScript files, JSON data, sitemap, local references and ads.txt checked.');
+console.log('Site audit passed: ' + htmlFiles.length + ' HTML pages, ' + jsFiles.length + ' JavaScript files, JSON data, sitemap, local references, robots.txt and ads.txt checked.');
