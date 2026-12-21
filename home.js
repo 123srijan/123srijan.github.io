@@ -129,6 +129,8 @@
         image.removeAttribute('data-src');
       });
     });
+    // replaceChildren() removes the scroll sentinel; reattach it so more games can load.
+    if (scrollSentinel) grid.append(scrollSentinel);
     if (allCount) allCount.textContent = String(entries.length);
     count.textContent = `${visible.length} ${visible.length === 1 ? 'game' : 'games'}`;
     empty.hidden = visible.length !== 0;
