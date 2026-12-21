@@ -35,8 +35,8 @@
       const game = games.find(item => String(item.id) === gameId);
       if (!game) throw new Error('This game is not in the current catalog.');
       const gameUrl = new URL(game.gameURL);
-      if (gameUrl.protocol !== 'https:' || !allowedGameHosts.has(gameUrl.hostname)) throw new Error('This game URL is not approved for embedding.');
-      if (openLink) { openLink.href = gameUrl.href; openLink.dataset.ready = 'true'; }
+      if (gameUrl.protocol !== 'https:') throw new Error('This partner game does not use a secure HTTPS address.');
+      if (openLink) { openLink.href = gameUrl.href; openLink.dataset.ready = 'true'; openLink.hidden = false; }
       title.textContent = game.title;
       frame.title = `${game.title} game`;
       wrap.hidden = false;
