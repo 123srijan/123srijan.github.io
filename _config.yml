@@ -1,0 +1,5 @@
+# GitHub Pages / Jekyll publishing rules
+exclude:
+  - "*.md"
+  - "**/*.md"
+  - "scripts/"
