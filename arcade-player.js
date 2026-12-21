@@ -348,10 +348,10 @@
   minimizeButton?.addEventListener('click', () => {
     isMinimized = !isMinimized;
     centerColumn?.classList.toggle('game-minimized', isMinimized);
-    minimizeButton.textContent = isMinimized ? '＋' : '−';
+    minimizeButton.textContent = isMinimized ? 'Back to Game' : '−';
     minimizeButton.setAttribute('aria-expanded', String(!isMinimized));
-    minimizeButton.setAttribute('aria-label', isMinimized ? 'Restore game' : 'Minimize game');
-    minimizeButton.title = isMinimized ? 'Restore game' : 'Minimize game';
+    minimizeButton.setAttribute('aria-label', isMinimized ? 'Back to Game' : 'Minimize game');
+    minimizeButton.title = isMinimized ? 'Back to Game' : 'Minimize game';
     if (isMinimized) {
       frameWrap?.classList.remove('player-expanded');
       if (document.fullscreenElement === frameWrap) document.exitFullscreen().catch(() => {});
