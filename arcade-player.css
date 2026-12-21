@@ -170,3 +170,6 @@ body{background:linear-gradient(135deg,#75e6d8 0%,#a8f0e6 55%,#d4faf1 100%)}
  .header-actions .fullscreen-button{min-width:32px;height:32px;padding:0 7px}
  .header-actions .back-link{min-height:32px;padding:0 7px;font-size:10px}
 }
+
+/* Keep the restore action readable after minimizing the game. */
+.header-actions .view-toggle-button[aria-expanded="false"]{min-width:112px;padding:0 12px;font-size:12px;white-space:nowrap}
