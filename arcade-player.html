@@ -13,9 +13,9 @@
   <meta name="theme-color" content="#111b30">
   <meta name="description" content="Play a free browser game in the GameBox Arcade player.">
   <title>Play — GameBox Arcade</title>
-  <link rel="stylesheet" href="arcade-player.css?v=20261201e">
+  <link rel="stylesheet" href="arcade-player.css?v=20261221fix2">
   <script src="mini-games.js?v=20261201a" defer></script>
-  <script src="arcade-player.js?v=20261201g" defer></script>
+  <script src="arcade-player.js?v=20261221fix2" defer></script>
 </head>
 <body>
   <header class="player-header">
@@ -32,12 +32,7 @@
       </aside>
       <section class="center-column" aria-label="Game player">
         <div class="game-frame-wrap">
-          <div class="game-overlay-toolbar" aria-label="Game display controls">
-            <button id="minimizeGame" type="button" aria-label="Minimize game" title="Minimize game">−</button>
-            <button id="fullscreenGame" type="button" aria-label="Maximize game" title="Maximize game">⛶</button>
-            <button id="backFromGame" type="button" aria-label="Back to previous page" title="Back to previous page">← Back</button>
-          </div>
-          <iframe id="gameFrame" title="Game" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
+<iframe id="gameFrame" title="Game" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
           <div class="load-error" id="loadError" hidden>We couldn’t open this game. <a href="index.html#games">Choose another game</a>.</div>
         </div>
         <div class="game-actionbar" id="gameActionbar">
