@@ -149,20 +149,24 @@ body{background:linear-gradient(135deg,#75e6d8 0%,#a8f0e6 55%,#d4faf1 100%)}
 }
 
 
-/* Keep navigation and display controls accessible while the game is fullscreen. */
-.game-frame-wrap{position:relative}
-.game-overlay-toolbar{position:absolute;z-index:5;top:10px;right:10px;display:flex;align-items:center;gap:7px}
-.game-overlay-toolbar button{min-height:36px;padding:0 12px;border:1px solid #ffffff9c;border-radius:10px;background:#123c50e8;color:#fff;font:800 13px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 10px #0003;backdrop-filter:blur(8px)}
-.game-overlay-toolbar button:hover{background:#087e90}
-.game-overlay-toolbar #fullscreenGame{min-width:40px;font-size:21px}
-.game-frame-wrap:fullscreen .game-overlay-toolbar{top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right))}
-.game-frame-wrap:fullscreen .game-overlay-toolbar button{background:#102b3de8}
-.center-column.game-minimized .game-frame-wrap{height:48px!important;min-height:48px!important;flex:0 0 48px!important}
+
+
+/* Reliable single-instance player controls (header controls remain outside fullscreen game iframe). */
+.header-actions{display:flex;align-items:center;justify-self:end;gap:8px}
+.header-actions .fullscreen-button{display:grid;place-items:center;min-width:38px;height:36px;padding:0 9px;border:1px solid #cbece5;border-radius:10px;background:#fff;color:#1e5269;font-size:21px;font-weight:900;cursor:pointer}
+.header-actions .fullscreen-button:hover{border-color:#55c9bc;background:#e7fbf7}
+.header-actions .back-link{display:inline-flex;align-items:center;min-height:36px;padding:0 10px;border:1px solid #cbece5;border-radius:10px;background:#fff;color:#20536d}
+.center-column.game-minimized{height:auto!important;min-height:0!important;flex:0 0 auto}
+.center-column.game-minimized .game-frame-wrap{height:48px!important;min-height:48px!important;flex:0 0 48px!important;border-width:2px;box-shadow:none}
 .center-column.game-minimized .game-frame-wrap iframe{visibility:hidden;pointer-events:none}
 .center-column.game-minimized .game-actionbar{display:none}
-.center-column.game-minimized .game-frame-wrap:after{content:"Game minimized — press + to restore";position:absolute;inset:0;display:grid;place-items:center;padding-right:170px;background:#eafffa;color:#20536d;font-size:12px;font-weight:900}
+.center-column.game-minimized .game-frame-wrap:after{content:"Game minimized — press + in the header to restore";position:absolute;inset:0;display:grid;place-items:center;background:#eafffa;color:#20536d;font-size:12px;font-weight:900}
+.game-frame-wrap:fullscreen{width:100vw;height:100vh!important;min-height:0!important;border:0;border-radius:0;background:#050914}
+.game-frame-wrap:fullscreen iframe{width:100%;height:100%}
+.game-frame-wrap.player-expanded{position:fixed;z-index:99999;inset:0;width:100vw;height:100vh!important;min-height:0!important;border:0;border-radius:0}
+.game-frame-wrap.player-expanded iframe{width:100%;height:100%}
 @media(max-width:680px){
- .game-overlay-toolbar{top:6px;right:6px;gap:4px}
- .game-overlay-toolbar button{min-height:32px;padding:0 9px;font-size:11px}
- .game-overlay-toolbar #fullscreenGame{min-width:34px;font-size:19px}
+ .header-actions{gap:4px}
+ .header-actions .fullscreen-button{min-width:32px;height:32px;padding:0 7px}
+ .header-actions .back-link{min-height:32px;padding:0 7px;font-size:10px}
 }
