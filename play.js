@@ -7,7 +7,11 @@
   const $ = s => document.querySelector(s), status = $('#status'), overlay = $('#overlay'), levelKey = 'srijan-happy-level';
   const palette = ['#f25f66','#ffbd4a','#4cc98a','#5fa9f4','#a47cf4'];
   let score=0,best=Number(localStorage.getItem('arcade-'+game+'-best')||0),running=false,finished=false,last=0,time=0,parts=[],pointer={x:0,y:0,down:false},lastPointer=null,state={};
-  document.title=title+' — Srijan’s Arcade';$('#gameTitle').textContent=title;$('#best').textContent=best;$('#overlayIcon').textContent=({'fruit-swipe':'🍉','tic-tac-toe':'⭕','territory-trail':'🗺️','ludo-league':'🎲','happy-glass':'🥛','dragon-jump':'🐉','chicken-crossing':'🐔','skyline-runner':'🏃'})[game]||'✳';$('#actionNote').textContent=controls[game]||'Play with keyboard, mouse, or touch.';
+  document.title=title+' — Srijan’s Arcade';
+  const canonical = document.querySelector('#gameCanonical') || document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'canonical', id: 'gameCanonical' }));
+  canonical.href = location.origin + location.pathname + '?game=' + encodeURIComponent(game);
+  const metaDescription = document.querySelector('meta[name="description"]') || document.head.appendChild(Object.assign(document.createElement('meta'), { name: 'description' }));
+  metaDescription.content = title + ': ' + (controls[game] || 'Play this original browser game.') + ' Play free in your browser on GameBox Arcade.';$('#gameTitle').textContent=title;$('#best').textContent=best;$('#overlayIcon').textContent=({'fruit-swipe':'🍉','tic-tac-toe':'⭕','territory-trail':'🗺️','ludo-league':'🎲','happy-glass':'🥛','dragon-jump':'🐉','chicken-crossing':'🐔','skyline-runner':'🏃'})[game]||'✳';$('#actionNote').textContent=controls[game]||'Play with keyboard, mouse, or touch.';
   function setScore(n){score=Math.max(0,n);$('#score').textContent=score;$('#level').textContent=game==='happy-glass'?String(state.level||1):String(Math.floor(score/10)+1);if(score>best){best=score;localStorage.setItem('arcade-'+game+'-best',String(best));$('#best').textContent=best}}
   function say(text){status.textContent=text}
   function campaignLevel(){return Math.max(1,Math.min(60,Number(localStorage.getItem(levelKey)||1)))}
