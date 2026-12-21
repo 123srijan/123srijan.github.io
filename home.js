@@ -121,7 +121,6 @@
     const visible = entries.filter(matches);
     const shown = visible.slice(0, visibleLimit);
     grid.replaceChildren();
-    const adPositions = new Set([36, 84, 136]);
     shown.forEach((entry, index) => {
       syncTile(entry);
       grid.append(entry.tile);
@@ -129,14 +128,6 @@
         image.src = image.dataset.src;
         image.removeAttribute('data-src');
       });
-      if (adPositions.has(index + 1)) {
-        const ad = document.createElement('aside');
-        ad.className = 'catalog-ad-tile';
-        ad.setAttribute('aria-label', 'Advertisement');
-        ad.innerHTML = '<div class="ad-slot catalog-ad-slot" data-ad-placement="catalog-inline"><span>ADVERTISEMENT</span></div>';
-        ad.hidden = visible.length < 24;
-        grid.append(ad);
-      }
     });
     if (allCount) allCount.textContent = String(entries.length);
     count.textContent = `${visible.length} ${visible.length === 1 ? 'game' : 'games'}`;
