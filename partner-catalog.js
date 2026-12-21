@@ -49,7 +49,7 @@
       document.dispatchEvent(new CustomEvent('arcade:catalog-updated', { detail: { cards: [...grid.querySelectorAll('.partner-game-card')] } }));
       if (status) {
         status.hidden = false;
-        status.textContent = games.length + ' partner games are available alongside the original GameBox games.';
+        status.textContent = games.length + ' third-party partner games are listed after the GameBox originals and mini-game variations.';
       }
     })
     .catch(error => {
