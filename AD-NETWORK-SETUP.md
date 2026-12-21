@@ -1,30 +1,42 @@
-# Advertising plan for GameBox Arcade
+# Advertising status and safe implementation plan
 
-Google AdSense is the primary ad plan. Playgama remains a separate, secondary source for partner games. The homepage has five reserved banner spaces (top, three breaks in the long list, and bottom); the open-source examples directory and privacy page each have one optional banner placement; game pages each have one reserved space below recommendations or below the mini-game board, at least 150 pixels from active play. These are placeholders: they do not request ads or earn revenue yet. No other ad network is connected.
+## Current implementation
 
-## After AdSense approves the site
+- The homepage loads the Google AdSense library for publisher `ca-pub-3642224896936056`.
+- `ads.txt` contains the matching Google authorised-seller record: `google.com, pub-3642224896936056, DIRECT, f08c47fec0942fa0`.
+- The repository does **not** currently contain explicit AdSense display ad-unit markup or configured ad-slot IDs. The presence of the library script alone is not evidence that display units are configured.
+- Auto ads, privacy messages, account-level site approval, and the Policy Center must be checked inside the AdSense account; they cannot be confirmed from repository source.
+- No other advertising network is integrated in the current site code.
 
-1. In AdSense, create a **display ad unit** for the site and copy the exact code Google provides. The site already loads the AdSense library for publisher `ca-pub-3642224896936056`, but does not yet have a real ad-unit ID in the page markup.
-2. Add generated unit code to selected reserved placements: `adsenseHomeTop`, the three catalog inline slots, `adsenseHomeBottom`, `adsenseExamplesBanner`, `adsensePrivacyBanner`, or `adsensePlayerBelow`. Do not guess an ad slot number or alter Google's generated code. Start with fewer placements, then compare revenue per session, viewability, and game play retention before expanding.
-3. Keep ads clearly labeled and visually separate from game cards and controls. Do not ask visitors to click ads, point at them with graphics, use pop-ups/pop-unders, or automatically refresh them.
-4. Confirm that your publisher ID in `ads.txt` matches the AdSense account. Add another seller line only when an approved provider gives you its exact authorized-seller record.
-5. Check AdSense **Sites** and **Policy center** for approval and policy status. Check impressions and earnings in the account that owns the publisher ID.
+## Before enabling ads
 
-Game pages have no ad beside, above, or over the game. Their reserved units are below the recommendations or mini-game instructions with a 155-pixel gap. Google strongly recommends keeping content ads at least 150 pixels from a game or removing them from gameplay pages. The recommendation rails remain game links, not ad units.
+1. Wait until the site is approved in AdSense.
+2. In AdSense, create the required ad units and copy the exact code generated for those units. Never invent an ad-slot ID.
+3. Configure and publish the applicable privacy and consent messages in AdSense Privacy & messaging. For personalised ads in the EEA, UK, and Switzerland, use a Google-certified CMP integrated with the IAB Transparency and Consent Framework.
+4. Keep ads visually distinct from game cards, controls, scores, and navigation. Do not use pop-ups, pop-unders, forced redirects, or automatic downloads.
+5. Do not place ads on partner-game pages or alongside framed third-party content until the partner agreement and the applicable Google policies have been checked.
+6. Keep the seller declaration in `ads.txt` matched to the publisher account. Add another seller only when the provider supplies its exact authorised-seller record.
 
-## Adding another network later
+## Game pages and ad placement
 
-Google allows non-Google ads on the same page as AdSense, subject to Google's policies and your other provider's contract. The page still cannot show more ads than content. A second provider must approve the website and supply its real unit code and seller details before it can run. Nothing else is connected yet. To protect the game experience, use ordinary display banners only; avoid pop-under, forced push prompts, and redirects.
+GameBox Arcade is designed around interactive play. Ads must not overlap a game board, cover controls, interrupt a round, or look like a Play, Download, or navigation button. Start with a small number of placements outside active gameplay and evaluate the actual visitor experience before adding more.
 
-## Other options to consider
+Google's H5 Games Ads product is a separate programme with its own integration requirements. Do not simulate rewarded ads or interstitials with ordinary display units.
 
-- [**Google Ad Manager yield management**](https://support.google.com/adsense/answer/152693?hl=en) is the closest fit for keeping Google as the priority: eligible Google-certified networks can compete for ad units. This requires setting up the relevant Google publisher products and is not switched on by these placeholders.
-- [**Ezoic**](https://support.ezoic.com/kb/article/getting-started-ezoics-requirements) generally requires 250,000 monthly active users for new publishers, though an Incubator may help smaller sites. Check its current terms and decide whether its ad stack fits your preference before applying.
-- [**Playwire**](https://www.playwire.com/faq) specializes in publisher monetization and rewarded video, but currently lists 500,000 monthly page views for websites and says AdSense cannot run on the site alongside its script. That makes it a later option only if you are willing to replace the on-site AdSense setup.
-- Some low-entry networks offer pop-under or push-notification formats. I do not recommend those for this arcade: Google disallows AdSense on sites that trigger pop-unders, and interruptions can hurt player trust.
+## Account checks
 
-For the original HTML5 games, [Google's H5 Games Ads program](https://support.google.com/adsense/answer/9959170?hl=en) supports optional rewarded ads and interstitials at natural breaks. It requires program participation and its Ad Placement API. If approved, a player should choose a reward ad, and it should never appear during active gameplay.
+- AdSense **Sites**: confirm the correct site entry and review status.
+- AdSense **Policy center**: resolve any listed policy issue before enabling ads.
+- AdSense **Privacy & messaging**: publish the consent messages appropriate to the site's audience and visitor regions.
+- AdSense **ads.txt**: verify the file is detected and the publisher ID matches.
+- Never click your own ads, ask others to click them, or buy traffic that generates artificial impressions.
 
-More empty boxes do not create income. Revenue depends on approval, eligible visitors, impressions, geography, advertiser demand, and policy compliance; no amount is guaranteed. Never click your own ads or ask anyone else to click them.
+## Important distinction
 
-References: [Google ad placement policies](https://support.google.com/adsense/answer/1346295?hl=en), [AdSense on game play pages](https://support.google.com/adsense/answer/2768340?hl=en), [Google ads.txt guide](https://support.google.com/adsense/answer/12171612?hl=en), and [Google: using other ad networks](https://support.google.com/adsense/answer/9728?hl=en).
+Repository checks can validate the publisher ID in the HTML and `ads.txt`, but they cannot verify account-level approval, Auto ads settings, CMP publication, actual ad delivery, or policy notifications. Those items must be checked in the authenticated AdSense account.
+
+References:
+- Google AdSense programme policies: https://support.google.com/adsense/answer/48182
+- Google guidance for game pages: https://support.google.com/adsense/answer/2768340
+- Google consent requirements: https://support.google.com/adsense/answer/13554116
+- Google ads.txt guidance: https://support.google.com/adsense/answer/12171612
