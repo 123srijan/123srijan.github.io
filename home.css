@@ -219,3 +219,32 @@ body::before{animation:none}
 @media(max-width:760px){.site-header{height:auto;min-height:76px;flex-wrap:wrap;justify-content:center;padding:8px 14px 10px;gap:7px}.site-header .brand{width:100%;justify-content:center}.site-nav{width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:0}.site-nav a{min-height:34px;display:grid;align-content:center;justify-items:center;gap:0;font-size:15px}.site-nav a small{font-size:7px}.install-app{width:100%;min-height:34px;padding:5px 3px;font-size:9px}}
 @media(max-width:390px){.site-nav{gap:2px}.site-nav a{font-size:14px}.site-nav a small{font-size:6px}.install-app{font-size:8px}}
 .install-status{position:fixed;z-index:60;right:16px;bottom:16px;width:min(360px,calc(100% - 32px));margin:0;border:1px solid #e2c878;border-radius:14px;background:#fff9df;box-shadow:0 12px 32px #37255b30}
+
+
+/* AdSense review and visitor usability: keep game descriptions visible. */
+.game-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))!important;grid-auto-rows:auto!important;grid-auto-flow:row!important;gap:18px!important}
+.game-tile{grid-column:auto!important;grid-row:auto!important;min-height:0!important;overflow:visible}
+.game-tile .game-card{display:flex!important;flex-direction:column!important;width:100%;height:auto!important;min-height:0!important;overflow:hidden}
+.game-tile .game-art{position:relative!important;inset:auto!important;display:flex!important;height:178px!important;min-height:178px!important;flex:0 0 178px!important;border-radius:0!important}
+.game-tile .game-card-copy{display:flex!important;flex:1 1 auto!important;min-height:0!important;padding:14px 15px 15px!important}
+.game-tile .game-card-title{display:block!important;font-size:17px!important;line-height:1.25}
+.game-tile .game-card-meta{display:block!important;min-height:0!important;margin-top:6px;color:#5c687a!important;font-size:12px!important;line-height:1.55!important}
+.game-tile .game-category{display:block!important;font-size:9px!important}
+.game-tile .play-link{display:flex!important;width:100%;margin-top:12px!important;padding:10px 0 0!important;font-size:11px!important}
+.game-tile .game-logo-label{display:block!important}
+.game-tile .game-reactions{display:flex!important}
+.editorial-guide{max-width:1160px;margin:12px auto 64px;padding:34px clamp(18px,4vw,42px);border:1px solid #ead8ad;border-radius:24px;background:#fffdf7;box-shadow:0 10px 30px #61452a0c;color:#28335a}
+.editorial-guide>h2{margin:0;font-size:clamp(27px,4vw,38px);letter-spacing:-.04em}
+.editorial-guide .guide-intro{max-width:780px;color:#5d6175;font-size:15px;line-height:1.75}
+.guide-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0 30px}
+.guide-columns article,.game-guide-list article{padding:17px;border:1px solid #eee4cc;border-radius:15px;background:#fff}
+.guide-columns h3,.game-guide-list h4{margin:0 0 7px;color:#51418d}
+.guide-columns p,.game-guide-list p{margin:0;color:#5d6175;font-size:13px;line-height:1.65}
+.editorial-guide .guide-subtitle{margin:26px 0 13px;font-size:21px;letter-spacing:-.025em}
+.game-guide-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.game-guide-list article{padding:14px 16px}
+.game-guide-list h4{font-size:15px}
+.how-to-list{padding-left:22px;color:#525d70;line-height:1.8}
+.guide-note{padding:15px 17px;border-radius:12px;background:#f4f0ff;color:#514b68;font-size:13px;line-height:1.7}
+.guide-note a{color:#4e399a;font-weight:800}
+@media(max-width:760px){.guide-columns,.game-guide-list{grid-template-columns:1fr}.editorial-guide{margin:0 14px 42px;padding:24px 17px}.game-grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr))!important;gap:12px!important}.game-tile .game-art{height:150px!important;min-height:150px!important;flex-basis:150px!important}.game-tile .game-card-copy{padding:12px!important}.game-tile .game-card-meta{font-size:11px!important}}
