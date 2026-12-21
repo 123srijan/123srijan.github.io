@@ -93,7 +93,7 @@
       if (doc.getElementById('gamebox-compact-embed')) return;
       const style = doc.createElement('style');
       style.id = 'gamebox-compact-embed';
-      style.textContent = '.arcade-top,.game-intro,.info-panel,.page-footer,.action-note,.campaign-badge{display:none!important}.arcade-shell{width:100%!important;max-width:none!important;margin:0!important;padding:8px!important}.game-layout{display:block!important}.game-card-panel{width:100%!important;margin:0!important;border-radius:12px!important}';
+      style.textContent = '.arcade-top,.page-footer{display:none!important}.arcade-shell{width:100%!important;max-width:none!important;margin:0!important;padding:8px!important}.game-layout{display:block!important}.game-card-panel{width:100%!important;margin:0!important;border-radius:12px!important}';
       if (miniId) style.textContent += 'html,body{height:100%!important;min-height:0!important;overflow:hidden!important}.wrap{height:100dvh!important;max-width:none!important;margin:0!important;padding:0!important;display:block!important}.top,.instructions,.mini-ad-slot{display:none!important}.card{height:100%!important;display:grid!important;grid-template-rows:auto minmax(0,1fr)!important;border:0!important;border-radius:0!important}.head{padding:8px 12px!important}.head p{font-size:11px!important;margin:2px 0 0!important}.board{height:auto!important;min-height:0!important}.dialog{padding:18px!important}';
       doc.head.append(style);
     } catch { /* Partner games may be hosted on another site. */ }
@@ -285,15 +285,9 @@
       }
     }
   });
-  fetch('playgama-games.json').then(response => response.ok ? response.json() : []).then(games => {
-    const allowedHosts = new Set(['playgama.com', 'deadlydescent.net', 'mrracer.online', 'blockblastmaster.io', 'snake-2048.com', 'stickmankombat.io']);
-    partnerGames = games.filter(game => {
-      try { const url = new URL(game.gameURL); return url.protocol === 'https:' && allowedHosts.has(url.hostname) && game.title; } catch { return false; }
-    }).sort((a, b) => {
-      const featured = gameTitle => /arrow|bus parking|park tycoon|perfect makeover|pick me up|war survival z|tele.?explorer/i.test(gameTitle) ? 1 : 0;
-      return featured(b.title) - featured(a.title);
-    }).slice(0, 60);
-    renderRecommendations();
+  // The public catalog now focuses on original GameBox games.
+  partnerGames = [];
+  renderRecommendations();
   }).catch(() => {});
   renderRecommendations();
   chooseGame();
