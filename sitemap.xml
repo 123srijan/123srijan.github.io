@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://123srijan.github.io/</loc></url>
+  <url><loc>https://123srijan.github.io/games.html</loc></url>
+  <url><loc>https://123srijan.github.io/mini-games.html</loc></url>
+  <url><loc>https://123srijan.github.io/faq.html</loc></url>
   <url><loc>https://123srijan.github.io/about.html</loc></url>
   <url><loc>https://123srijan.github.io/contact.html</loc></url>
   <url><loc>https://123srijan.github.io/privacy.html</loc></url>
@@ -9,16 +12,15 @@
   <url><loc>https://123srijan.github.io/glyph-siege/</loc></url>
   <url><loc>https://123srijan.github.io/star-patrol/</loc></url>
   <url><loc>https://123srijan.github.io/prism-path/</loc></url>
-  <url><loc>https://123srijan.github.io/tower-builder/</loc></url>
   <url><loc>https://123srijan.github.io/block-workshop/</loc></url>
   <url><loc>https://123srijan.github.io/snake-run/</loc></url>
   <url><loc>https://123srijan.github.io/bubble-burst/</loc></url>
+  <url><loc>https://123srijan.github.io/fruit-swipe/</loc></url>
+  <url><loc>https://123srijan.github.io/tic-tac-toe/</loc></url>
+  <url><loc>https://123srijan.github.io/territory-trail/</loc></url>
   <url><loc>https://123srijan.github.io/firefly-frenzy/</loc></url>
   <url><loc>https://123srijan.github.io/turbo-drift/</loc></url>
   <url><loc>https://123srijan.github.io/desi-dialogue-duel/</loc></url>
   <url><loc>https://123srijan.github.io/streetlight-switch/</loc></url>
   <url><loc>https://123srijan.github.io/stack-panic/</loc></url>
-  <url><loc>https://123srijan.github.io/play.html?game=fruit-swipe</loc></url>
-  <url><loc>https://123srijan.github.io/play.html?game=tic-tac-toe</loc></url>
-  <url><loc>https://123srijan.github.io/play.html?game=territory-trail</loc></url>
 </urlset>
