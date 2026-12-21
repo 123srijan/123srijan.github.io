@@ -15,7 +15,7 @@
     { id:'streetlight-switch', title:'Streetlight Switch', emoji:'💡', a:'#1c3760', b:'#f1b847', categories:['puzzle','brain'] },
     { id:'glyph-siege', title:'Glyph Siege', emoji:'🛡️', a:'#1b593e', b:'#d7a94b', categories:['strategy','action'] }
   ];
-  const routes = Object.fromEntries(owned.map(game => [game.id, `${game.id === 'tower-builder' ? 'stack-panic/' : game.id === 'fruit-swipe' || game.id === 'tic-tac-toe' || game.id === 'territory-trail' ? `play.html?game=${game.id}` : `${game.id}/`}`]));
+  const routes = Object.fromEntries(owned.map(game => [game.id, `${game.id === 'tower-builder' ? 'tower-builder/' : game.id === 'fruit-swipe' || game.id === 'tic-tac-toe' || game.id === 'territory-trail' ? `play.html?game=${game.id}` : `${game.id}/`}`]));
   const params = new URLSearchParams(location.search);
   const gameId = params.get('game');
   const partnerId = params.get('partner');
