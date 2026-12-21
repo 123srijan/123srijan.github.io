@@ -248,3 +248,5 @@ body::before{animation:none}
 .guide-note{padding:15px 17px;border-radius:12px;background:#f4f0ff;color:#514b68;font-size:13px;line-height:1.7}
 .guide-note a{color:#4e399a;font-weight:800}
 @media(max-width:760px){.guide-columns,.game-guide-list{grid-template-columns:1fr}.editorial-guide{margin:0 14px 42px;padding:24px 17px}.game-grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr))!important;gap:12px!important}.game-tile .game-art{height:150px!important;min-height:150px!important;flex-basis:150px!important}.game-tile .game-card-copy{padding:12px!important}.game-tile .game-card-meta{font-size:11px!important}}
+
+.hero-resource-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px;margin:14px auto 0;padding:0 12px}.hero-resource-links a{color:#344b69;font-size:14px;font-weight:800;text-underline-offset:4px}.hero-resource-links a:hover{color:#8a4e21}
