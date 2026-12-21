@@ -7,7 +7,7 @@
   const $ = s => document.querySelector(s), status = $('#status'), overlay = $('#overlay'), levelKey = 'srijan-happy-level';
   const palette = ['#f25f66','#ffbd4a','#4cc98a','#5fa9f4','#a47cf4'];
   let score=0,best=Number(localStorage.getItem('arcade-'+game+'-best')||0),running=false,finished=false,last=0,time=0,parts=[],pointer={x:0,y:0,down:false},lastPointer=null,state={};
-  document.title=title+' — Srijan’s Arcade';
+  document.title=title+' — GameBox Arcade';
   const canonical = document.querySelector('#gameCanonical') || document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'canonical', id: 'gameCanonical' }));
   canonical.href = location.origin + location.pathname + '?game=' + encodeURIComponent(game);
   const metaDescription = document.querySelector('meta[name="description"]') || document.head.appendChild(Object.assign(document.createElement('meta'), { name: 'description' }));
