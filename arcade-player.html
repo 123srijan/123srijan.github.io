@@ -32,6 +32,11 @@
       </aside>
       <section class="center-column" aria-label="Game player">
         <div class="game-frame-wrap">
+          <div class="game-overlay-toolbar" aria-label="Game display controls">
+            <button id="minimizeGame" type="button" aria-label="Minimize game" title="Minimize game">−</button>
+            <button id="fullscreenGame" type="button" aria-label="Maximize game" title="Maximize game">⛶</button>
+            <button id="backFromGame" type="button" aria-label="Back to previous page" title="Back to previous page">← Back</button>
+          </div>
           <iframe id="gameFrame" title="Game" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
           <div class="load-error" id="loadError" hidden>We couldn’t open this game. <a href="index.html#games">Choose another game</a>.</div>
         </div>
