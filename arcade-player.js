@@ -308,10 +308,11 @@
   let isMinimized = false;
 
   function updateFullscreenControl() {
-    const active = document.fullscreenElement === frameWrap;
+    const active = document.fullscreenElement === frameWrap || Boolean(frameWrap?.classList.contains('player-expanded'));
     if (!fullscreen) return;
     fullscreen.textContent = active ? '⤢' : '⛶';
     fullscreen.setAttribute('aria-label', active ? 'Exit fullscreen' : 'Enter fullscreen');
+    fullscreen.setAttribute('aria-pressed', String(active));
     fullscreen.title = active ? 'Exit fullscreen (Esc)' : 'Enter fullscreen';
   }
 
@@ -319,14 +320,21 @@
     try {
       if (document.fullscreenElement === frameWrap) {
         await document.exitFullscreen();
+      } else if (frameWrap?.classList.contains('player-expanded')) {
+        frameWrap.classList.remove('player-expanded');
+        updateFullscreenControl();
       } else if (frameWrap?.requestFullscreen) {
         await frameWrap.requestFullscreen();
       } else {
-        // Fallback for browsers with limited Fullscreen API support.
-        frameWrap?.classList.toggle('player-expanded');
+        // CSS fallback for browsers without the Fullscreen API.
+        frameWrap?.classList.add('player-expanded');
+        updateFullscreenControl();
       }
     } catch (err) {
-      console.warn('Fullscreen request was rejected by the browser:', err);
+      // If the browser rejects the Fullscreen API, still provide an expanded view.
+      frameWrap?.classList.add('player-expanded');
+      updateFullscreenControl();
+      console.warn('Fullscreen API unavailable; using expanded view:', err);
     }
   });
   document.addEventListener('fullscreenchange', updateFullscreenControl);
@@ -343,8 +351,10 @@
     minimizeButton.setAttribute('aria-expanded', String(!isMinimized));
     minimizeButton.setAttribute('aria-label', isMinimized ? 'Restore game' : 'Minimize game');
     minimizeButton.title = isMinimized ? 'Restore game' : 'Minimize game';
-    if (isMinimized && document.fullscreenElement === frameWrap) {
-      document.exitFullscreen().catch(() => {});
+    if (isMinimized) {
+      frameWrap?.classList.remove('player-expanded');
+      if (document.fullscreenElement === frameWrap) document.exitFullscreen().catch(() => {});
+      updateFullscreenControl();
     }
   });
 
