@@ -285,8 +285,20 @@
       }
     }
   });
-  // The public catalog now focuses on original GameBox games.
-  partnerGames = [];
+  fetch('playgama-games.json')
+    .then(response => {
+      if (!response.ok) throw new Error('Partner catalog unavailable');
+      return response.json();
+    })
+    .then(games => {
+      partnerGames = Array.isArray(games) ? games : [];
+      renderRecommendations();
+    })
+    .catch(err => {
+      console.error('Partner recommendations could not load:', err);
+      partnerGames = [];
+      renderRecommendations();
+    });
   renderRecommendations();
   chooseGame();
   const frameWrap = document.querySelector('.game-frame-wrap');
