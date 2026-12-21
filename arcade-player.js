@@ -297,7 +297,43 @@
   }).catch(() => {});
   renderRecommendations();
   chooseGame();
-  fullscreen?.addEventListener('click', () => {
-    if (frame.requestFullscreen) frame.requestFullscreen();
+  const frameWrap = document.querySelector('.game-frame-wrap');
+  const minimizeButton = document.querySelector('#minimizeGame');
+  const backButton = document.querySelector('#backFromGame');
+  const centerColumn = document.querySelector('.center-column');
+  let isMinimized = false;
+
+  function updateFullscreenControl() {
+    const active = document.fullscreenElement === frameWrap;
+    if (!fullscreen) return;
+    fullscreen.textContent = active ? '⤢' : '⛶';
+    fullscreen.setAttribute('aria-label', active ? 'Exit fullscreen' : 'Maximize game');
+    fullscreen.title = active ? 'Exit fullscreen' : 'Maximize game';
+  }
+
+  fullscreen?.addEventListener('click', async () => {
+    try {
+      if (document.fullscreenElement === frameWrap) await document.exitFullscreen();
+      else if (frameWrap?.requestFullscreen) await frameWrap.requestFullscreen();
+    } catch (err) {
+      console.warn('Fullscreen was not allowed by this browser:', err);
+    }
   });
-})();
+  document.addEventListener('fullscreenchange', updateFullscreenControl);
+
+  minimizeButton?.addEventListener('click', () => {
+    isMinimized = !isMinimized;
+    centerColumn?.classList.toggle('game-minimized', isMinimized);
+    minimizeButton.textContent = isMinimized ? '＋' : '−';
+    minimizeButton.setAttribute('aria-label', isMinimized ? 'Restore game' : 'Minimize game');
+    minimizeButton.title = isMinimized ? 'Restore game' : 'Minimize game';
+    if (isMinimized && document.fullscreenElement === frameWrap) document.exitFullscreen().catch(() => {});
+  });
+
+  backButton?.addEventListener('click', () => {
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    if (window.history.length > 1) window.history.back();
+    else window.location.href = 'index.html#games';
+  });
+  updateFullscreenControl();
+})();;
