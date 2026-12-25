@@ -93,12 +93,19 @@
     const announced = event?.detail?.cards;
     if (Array.isArray(announced)) announced.forEach(addCard);
     [...grid.querySelectorAll('.game-card')].forEach(addCard);
-    const originals = entries.filter(entry => !entry.partner);
-    const partners = entries.filter(entry => entry.partner);
-    // Keep GameBox originals and mini-game variations together before the clearly labelled partner catalogue.
-    entries.splice(0, entries.length, ...originals, ...partners);
     visibleLimit = pageSize;
     update();
+  }
+
+  function mixGames(items) {
+    const originals = items.filter(entry => !entry.partner);
+    const partners = items.filter(entry => entry.partner);
+    const mixed = [];
+    for (let i = 0; i < Math.max(originals.length, partners.length); i++) {
+      if (originals[i]) mixed.push(originals[i]);
+      if (partners[i]) mixed.push(partners[i]);
+    }
+    return mixed;
   }
 
   function matches(entry) {
@@ -114,7 +121,7 @@
   }
 
   function update() {
-    const visible = entries.filter(matches);
+    const visible = mixGames(entries.filter(matches));
     const shown = visible.slice(0, visibleLimit);
     grid.replaceChildren();
     shown.forEach((entry, index) => {

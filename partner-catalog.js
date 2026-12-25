@@ -14,7 +14,7 @@
     button.textContent = 'Loading partner games…';
     if (status) {
       status.hidden = false;
-      status.textContent = 'Loading the partner catalogue. The original GameBox games remain available above.';
+      status.textContent = 'Loading partner games to mix into the arcade catalogue…';
     }
 
     try {
@@ -29,6 +29,7 @@
         if (!game || game.id == null || !game.title || !game.gameURL) return;
         const card = document.createElement('a');
         card.className = 'game-card partner-game-card';
+        card.dataset.title = String(game.title);
         card.href = 'arcade-player.html?partner=' + encodeURIComponent(String(game.id));
         card.dataset.name = String(game.title) + ' ' + (Array.isArray(game.genres) ? game.genres.join(' ') : '');
         card.dataset.categories = (Array.isArray(game.genres) ? game.genres : []).slice(0, 5).join(' ').toLowerCase();
@@ -67,11 +68,11 @@
       loaded = true;
       button.hidden = true;
       document.dispatchEvent(new CustomEvent('arcade:catalog-updated', { detail: { cards: [...grid.querySelectorAll('.partner-game-card')] } }));
-      if (status) status.textContent = added + ' third-party partner games are now available after the GameBox originals and mini-game variations.';
+      if (status) status.textContent = added + ' third-party partner games are now mixed with GameBox originals and mini-games.';
     } catch (error) {
       console.error('Partner catalog failed to load:', error);
       button.disabled = false;
-      button.textContent = 'Try loading partner games again';
+      button.textContent = 'Retry loading partner games';
       if (status) status.textContent = 'Partner games could not be loaded right now. Your original GameBox games are still available; please try again.';
     } finally {
       loading = false;
@@ -79,4 +80,5 @@
   }
 
   button.addEventListener('click', loadPartnerCatalog);
+  loadPartnerCatalog();
 })();
