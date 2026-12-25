@@ -101,9 +101,11 @@
     const originals = items.filter(entry => !entry.partner);
     const partners = items.filter(entry => entry.partner);
     const mixed = [];
-    for (let i = 0; i < Math.max(originals.length, partners.length); i++) {
+    // Lead with two partner games, then one GameBox game while both are available.
+    for (let i = 0; i < Math.max(originals.length, Math.ceil(partners.length / 2)); i++) {
+      if (partners[i * 2]) mixed.push(partners[i * 2]);
+      if (partners[i * 2 + 1]) mixed.push(partners[i * 2 + 1]);
       if (originals[i]) mixed.push(originals[i]);
-      if (partners[i]) mixed.push(partners[i]);
     }
     return mixed;
   }
